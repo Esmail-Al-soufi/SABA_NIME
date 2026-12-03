@@ -1,0 +1,186 @@
+{
+  "media": {
+    "iconUrl": "/uploads/842ad5c929c040b896e54816190964bf.jpg",
+    "videoUrl": "/uploads/302b7c938c2b462f92d89c833321b841.mp4",
+    "audioEnabled": true,
+    "volume": 35,
+    "musicStyle": "custom_file",
+    "musicUrl": "اسماعيل",
+    "calmVolume": 35
+  },
+  "clientsCount": 24,
+  "siteInfo": {
+    "aboutUs": "نحن SABA-NIME، أول متجر أنمي في اليمن يجمع بين عراقة الحضارة وعالم الأنمي.",
+    "transferNumber": "777821666",
+    "transferChannel": "الكريمي / المحافظ",
+    "additionNote": "سيتم إرسال إشعار فوري بالطلب على واتساب الإدارة لتأكيد التحويل."
+  },
+  "news": [
+    {
+      "id": 1,
+      "title": "🔥 الإعلان عن الموسم الجديد من قاتل الشياطين!",
+      "type": "image",
+      "mediaUrl": "/uploads/fc41ebbf5fbd457dac704b6b02f1d5e1.jpg",
+      "linkUrl": "",
+      "summary": "ترقبوا أقوى المواجهات في قلعة اللانهاية مع تحريك أسطوري وتفاصيل مذهلة لعشاق تانجيرو والهاشيرا.",
+      "updatedAt": "٣‏/١٢‏/٢٠٢٦"
+    }
+  ],
+  "finance": [
+    {
+      "id": 1,
+      "label": "الأسبوع 1",
+      "loss": 350,
+      "profit": 1500
+    },
+    {
+      "id": 2,
+      "label": "الأسبوع 2",
+      "loss": 500,
+      "profit": 2300
+    },
+    {
+      "id": 3,
+      "label": "الأسبوع 3",
+      "loss": 650,
+      "profit": 1900
+    },
+    {
+      "id": 4,
+      "label": "الأسبوع 4",
+      "loss": 400,
+      "profit": 3200
+    }
+  ],
+  "store": [
+    {
+      "arMeaning": "أنا العدالة.. سأصبح إله العالم الجديد.",
+      "category": "مجسمات",
+      "id": 5,
+      "img": "https://i.ebayimg.com/images/g/3KAAAOSwUqhiBgJf/s-l1200.jpg",
+      "jpSpeech": "私が正義だ。新世界の神になる。",
+      "name": "مجسم حركي بطل دث نوت (لايت وريوك)",
+      "price": 500,
+      "sound": "/uploads/beee36dfef354da1ac9bbb3c05a3b54d.mp3",
+      "voiceType": "deathnote"
+    },
+    {
+      "arMeaning": "هينوكامي كاغورا! لن أستسلم أبداً!",
+      "category": "مجسمات",
+      "id": 4,
+      "img": "https://i.ebayimg.com/images/g/aZMAAOSwvRdhzKzo/s-l1200.jpg",
+      "jpSpeech": "ヒノカミ神楽！絶対に諦めない！",
+      "name": "مجسم حركي تانجيرو كامادو",
+      "price": 500,
+      "sound": "/uploads/e88c40f72f5f424f93e4e2e248102f06.mp3",
+      "voiceType": "tanjiro"
+    },
+    {
+      "arMeaning": "أسلوب السيوف الثلاثة! سأصبح أعظم سياف في العالم!",
+      "category": "مجسمات",
+      "id": 3,
+      "img": "https://www.sideshow.com/cdn-cgi/image/height=850,quality=90,f=auto/https://www.sideshow.com/storage/product-images/916017/jimei-palace-marvel-roronoa-zoro-premium-version-statue-gallery-6aa06921d93f0.jpg",
+      "jpSpeech": "三刀流！世界一の剣豪になる！",
+      "name": "مجسم حركي رورونوا زورو",
+      "price": 500,
+      "sound": "/uploads/cdf8bcc766844fdcbfd7054cc719c6c8.mp3",
+      "voiceType": "zoro"
+    },
+    {
+      "arMeaning": "أنا من سيصبح ملك القراصنة!",
+      "category": "مجسمات",
+      "id": 2,
+      "img": "https://i5.walmartimages.com/asr/32ba9a4d-ec4d-4d26-b15d-b865b7a79861.0687e16c1c526207dfeab78a5ae3027d.jpeg",
+      "jpSpeech": "海賊王に俺はなる！",
+      "name": "مجسم حركي لوفي الجير الخامس",
+      "price": 500,
+      "sound": "/uploads/a2e88ff621b54be6ba311f249950a6bf.mp3",
+      "voiceType": "luffy"
+    },
+    {
+      "arMeaning": "داتّيبايو! أنا ناروتو أوزوماكي، الرجل الذي سيصبح الهوكاجي!",
+      "category": "مجسمات",
+      "id": 1,
+      "img": "https://www.gkfigure.com/cdn/shop/files/1_a819f351-bbcf-4f49-8b5f-f5a507b6aa4d.jpg?v=1717517790&width=533",
+      "jpSpeech": "だってばよ！俺はうずまきナルト、火影になる男だ！",
+      "name": "مجسم حركي ناروتو أوزوماكي",
+      "price": 500,
+      "sound": "/uploads/e538ae1837b94669a47b06f7198b4acb.mp3",
+      "voiceType": "naruto"
+    },
+    {
+      "category": "تيشيرتات",
+      "id": 7,
+      "img": "https://i.etsystatic.com/53678074/r/il/e02fe7/6223569485/il_fullxfull.6223569485_e5vd.jpg",
+      "name": "تيشيرت أنمي ساموراي أسود",
+      "price": 400,
+      "sound": ""
+    },
+    {
+      "category": "تيشيرتات",
+      "id": 8,
+      "img": "https://animemart.in/cdn/shop/files/Roronoa_Zoro_Oversized_T-Shirt_Back.jpg?v=1775286713",
+      "name": "تيشيرت زورو أوفرسايز",
+      "price": 400,
+      "sound": ""
+    },
+    {
+      "category": "تيشيرتات",
+      "id": 9,
+      "img": "https://i.etsystatic.com/53678074/r/il/e02fe7/6223569485/il_fullxfull.6223569485_e5vd.jpg",
+      "name": "تيشيرت ناروتو هوكاجي",
+      "price": 400,
+      "sound": ""
+    },
+    {
+      "category": "تيشيرتات",
+      "id": 10,
+      "img": "https://animemart.in/cdn/shop/files/Roronoa_Zoro_Oversized_T-Shirt_Back.jpg?v=1775286713",
+      "name": "تيشيرت دث نوت الخاص",
+      "price": 400,
+      "sound": ""
+    },
+    {
+      "category": "سلاسل",
+      "id": 11,
+      "img": "https://i.etsystatic.com/43931911/r/il/f55b61/6842503317/il_570xN.6842503317_t1ys.jpg",
+      "name": "سلسلة أنمي مزدوجة",
+      "price": 100,
+      "sound": ""
+    },
+    {
+      "category": "بوسترات",
+      "id": 12,
+      "img": "https://i.etsystatic.com/43931911/r/il/f55b61/6842503317/il_570xN.6842503317_t1ys.jpg",
+      "name": "بوستر أنمي فني كبير",
+      "price": 100,
+      "sound": ""
+    }
+  ],
+  "trade": [
+    {
+      "arMeaning": "مغامرة مطاطية جديدة!",
+      "category": "مجسمات",
+      "id": 101,
+      "img": "https://i5.walmartimages.com/asr/32ba9a4d-ec4d-4d26-b15d-b865b7a79861.0687e16c1c526207dfeab78a5ae3027d.jpeg",
+      "jpSpeech": "ゴムゴムの冒険だ！",
+      "name": "مجسم حركي لوفي مستعمل بحالة ممتازة",
+      "price": 100,
+      "sound": "",
+      "voiceType": "luffy"
+    },
+    {
+      "arMeaning": "راسينغان! لا تستسلم!",
+      "category": "مجسمات",
+      "id": 102,
+      "img": "https://www.gkfigure.com/cdn/shop/files/1_a819f351-bbcf-4f49-8b5f-f5a507b6aa4d.jpg?v=1717517790&width=533",
+      "jpSpeech": "螺旋丸！諦めるな！",
+      "name": "مجسم حركي ناروتو مستعمل نظيف",
+      "price": 100,
+      "sound": "",
+      "voiceType": "naruto"
+    }
+  ],
+  "characters": [],
+  "customTabs": []
+}
