@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>لوحة المدير وخيارات التعديل | SABA-NIME</title>
+  <style>
+    :root {
+      --bg-color: #090d16;
+      --panel-bg: rgba(15, 23, 42, 0.92);
+      --accent: #ff3b30;
+      --accent-glow: rgba(255, 59, 48, 0.35);
+      --gold: #facc15;
+      --cyan: #38bdf8;
+      --green: #4ade80;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 59, 48, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(250, 204, 21, 0.1), transparent 50%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    input, select, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold);
+      padding: 12px clamp(12px, 3vw, 22px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: clamp(0.75rem, 1.8vw, 0.82rem);
+      color: var(--cyan);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: bold;
+      font-size: clamp(0.8rem, 2vw, 0.88rem);
+      cursor: pointer;
+      transition: 0.2s;
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.15);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-cyan { background: #0284c7; }
+    .btn-gold { background: #eab308; color: #090d16; }
+    .btn-green { background: #16a34a; }
+    .btn-dark { background: #1e293b; border: 1px solid #334155; color: var(--cyan); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; min-height: 32px; }
+
+    .container {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(14px, 3vw, 22px) clamp(12px, 2.5vw, 18px) 48px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      font-weight: 900;
+      color: var(--gold);
+      word-break: break-word;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .admin-tab-btn {
+      background: var(--panel-bg);
+      color: var(--text);
+      border: 1.5px solid #334155;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: clamp(0.8rem, 2vw, 0.88rem);
+      cursor: pointer;
+      transition: 0.2s;
+      min-height: 38px;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--accent);
+      border-color: var(--gold);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .section-panel {
+      display: none;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(14px, 3vw, 22px);
+      margin-bottom: 22px;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.1rem, 2.8vw, 1.3rem);
+      color: var(--gold);
+      margin-bottom: 16px;
+      border-right: 4px solid var(--accent);
+      padding-right: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #090d16;
+      border: 1px solid #334155;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .chart-box {
+      background: #090d16;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    #profitLossChart {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-left: 5px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 16px;
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--cyan);
+    }
+
+    .thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #475569;
+    }
+
+    .price-text { color: var(--green); font-weight: bold; }
+    .loss-text { color: #f87171; font-weight: bold; }
+
+    .preview-media {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #090d16;
+      border: 1px dashed #334155;
+    }
+
+    .news-preview-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #090d16;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .news-preview-box img,
+    .news-preview-box video {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 10px;
+      display: block;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      max-width: 420px;
+      margin: 0 auto;
+      background: #0f172a;
+      color: var(--green);
+      border: 1.5px solid var(--green);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: 0.25s;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lock-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.97);
+      backdrop-filter: blur(10px);
+      z-index: 1500;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .lock-overlay.active {
+      display: flex;
+    }
+
+    .lock-box {
+      background: #111827;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: clamp(18px, 4vw, 26px);
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    footer {
+      background: #060911;
+      border-top: 1px solid #1e293b;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .brand {
+        justify-content: center;
+      }
+      .header-actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img id="adminHeaderIcon" src="images/logo.png" alt="شعار SABA-NIME"
+         onerror="if(this.src.includes('images/')){this.src='logo.png';}else{this.src='https://placehold.co/80x80/111827/facc15?text=SN';}" />
+    <div>
+      <div class="brand-title">لوحة المدير وخيارات التعديل | SABA-NIME</div>
+      <div class="brand-sub">تعديل المجسمات والأخبار ومن نحن والتحويل والشخصيات والتبويبات والربح والخسارة</div>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <a href="index.html" class="btn btn-dark">🛍️ عرض المتجر</a>
+    <button type="button" id="syncNowBtn" class="btn btn-cyan" onclick="syncAllToServer(true)">☁️ مزامنة الآن</button>
+    <button type="button" class="btn btn-gold" onclick="openLockScreen()">🔒 قفل اللوحة</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">إجمالي العملاء</div>
+      <div class="stat-value" id="statClients" style="color:var(--cyan);">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">إجمالي الأرباح</div>
+      <div class="stat-value" id="statProfit" style="color:var(--green);">0 ر.س</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">إجمالي الخسائر</div>
+      <div class="stat-value" id="statLoss" style="color:#f87171;">0 ر.س</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">صافي الربح / الخسارة</div>
+      <div class="stat-value" id="statNet">0 ر.س</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">المنتجات / الأخبار / التبويبات</div>
+      <div class="stat-value" id="statCounts">0 / 0 / 0</div>
+    </div>
+  </div>
+
+  <div class="admin-tabs">
+    <button type="button" class="admin-tab-btn active" data-panel="panel-figures" onclick="switchAdminTab('panel-figures', this)">🎭 تعديل المجسمات والصوت</button>
+    <button type="button" class="admin-tab-btn" data-panel="panel-news" onclick="switchAdminTab('panel-news', this)">📰 إضافة وإدارة الأخبار</button>
+    <button type="button" class="admin-tab-btn" data-panel="panel-info" onclick="switchAdminTab('panel-info', this)">ℹ️ من نحن والإضافة والتحويل</button>
+    <button type="button" class="admin-tab-btn" data-panel="panel-characters" onclick="switchAdminTab('panel-characters', this)">🦸 تعديل الشخصيات</button>
+    <button type="button" class="admin-tab-btn" data-panel="panel-tabs" onclick="switchAdminTab('panel-tabs', this)">🗂️ تعديل التبويبات</button>
+    <button type="button" class="admin-tab-btn" data-panel="panel-analytics" onclick="switchAdminTab('panel-analytics', this)">📈 تعديل الربح والخسارة والعملاء</button>
+    <button type="button" class="admin-tab-btn" data-panel="panel-media" onclick="switchAdminTab('panel-media', this)">🎬 تعديل الأيقونة والفيديو والصوت</button>
+  </div>
+
+  <!-- 1. تعديل المجسمات والصوت -->
+  <section id="panel-figures" class="section-panel active">
+    <h2 class="section-title" id="figureFormTitle">إضافة أو تعديل مجسم / منتج مع الصوت</h2>
+    <form id="figureForm" onsubmit="saveFigureItem(event)">
+      <input type="hidden" id="editFigId" />
+      <input type="hidden" id="editFigSection" value="store" />
+
+      <div class="form-grid">
+        <div>
+          <label for="figName">اسم المجسم أو المنتج:</label>
+          <input type="text" id="figName" placeholder="مثال: مجسم حركي غوجو ساتورو" required />
+        </div>
+        <div>
+          <label for="figSection">القسم:</label>
+          <select id="figSection" onchange="toggleFigCategory()">
+            <option value="store">المتجر الرئيسي</option>
+            <option value="trade">قسم التبادل</option>
+          </select>
+        </div>
+        <div id="figCatWrap">
+          <label for="figCategory">الفئة:</label>
+          <select id="figCategory">
+            <option value="مجسمات">مجسمات</option>
+            <option value="تيشيرتات">تيشيرتات</option>
+            <option value="بوسترات">بوسترات</option>
+            <option value="سلاسل">سلاسل</option>
+          </select>
+        </div>
+        <div>
+          <label for="figPrice">السعر (ر.س):</label>
+          <input type="number" id="figPrice" min="1" placeholder="500" required />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="figImg">رابط صورة المجسم أو رفع صورة:</label>
+          <input type="text" id="figImg" placeholder="https://... أو /uploads/..." required />
+          <input type="file" id="figImgFile" accept="image/*" onchange="handleGenericUpload(event, 'figImg', 'figImgStatus')" style="margin-top:6px;" />
+          <small id="figImgStatus" style="color:var(--cyan); display:block; margin-top:4px;"></small>
+        </div>
+        <div>
+          <label for="figVoiceType">نبرة الصوت الياباني:</label>
+          <select id="figVoiceType">
+            <option value="naruto">ناروتو</option>
+            <option value="luffy">لوفي</option>
+            <option value="zoro">زورو</option>
+            <option value="tanjiro">تانجيرو</option>
+            <option value="deathnote">دث نوت</option>
+            <option value="default">افتراضي</option>
+          </select>
+        </div>
+        <div>
+          <label for="figAudioFile">إضافة أو تعديل صوت المجسم (ملف صوتي أو رابط):</label>
+          <input type="file" id="figAudioFile" accept="audio/*" onchange="handleGenericUpload(event, 'figAudioUrl', 'figAudioStatus')" />
+          <input type="text" id="figAudioUrl" placeholder="أو ضع رابط/مسار ملف الصوت (مثال: الاصوات/naruto.mp3)" style="margin-top:6px;" />
+          <small id="figAudioStatus" style="color:var(--cyan); display:block; margin-top:4px;"></small>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="figJpSpeech">العبارة اليابانية:</label>
+          <input type="text" id="figJpSpeech" placeholder="مثال: 領域展開・無量空処！" />
+        </div>
+        <div>
+          <label for="figArMeaning">الترجمة العربية:</label>
+          <input type="text" id="figArMeaning" placeholder="مثال: توسع المجال.. الفراغ اللامتناهي!" />
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="submit" class="btn btn-green" id="saveFigBtn">💾 حفظ المجسم والصوت</button>
+        <button type="button" class="btn btn-cyan" onclick="previewFigureAudio()">🔊 اختبار صوت المجسم</button>
+        <button type="button" class="btn btn-dark" onclick="clearFigureAudio()">🔇 إزالة الصوت المخصص</button>
+        <button type="button" class="btn btn-dark" onclick="resetFigureForm()">↩️ إلغاء التعديل / تفريغ</button>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الصورة</th>
+            <th>الاسم</th>
+            <th>القسم / الفئة</th>
+            <th>السعر</th>
+            <th>الصوت</th>
+            <th>خيارات التعديل</th>
+          </tr>
+        </thead>
+        <tbody id="figuresTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. إضافة وإدارة الأخبار (صورة، فيديو، رابط) -->
+  <section id="panel-news" class="section-panel">
+    <h2 class="section-title" id="newsFormTitle">إضافة أو تعديل خبر (صورة / فيديو / رابط)</h2>
+    <form id="newsForm" onsubmit="saveNewsItem(event)">
+      <input type="hidden" id="editNewsId" />
+      <div class="form-grid">
+        <div>
+          <label for="newsTitle">عنوان الخبر:</label>
+          <input type="text" id="newsTitle" placeholder="مثال: وصول دفعة جديدة من مجسمات ون بيس" required />
+        </div>
+        <div>
+          <label for="newsType">نوع مادة الخبر:</label>
+          <select id="newsType" onchange="toggleNewsInputMode(); renderNewsLivePreview();">
+            <option value="image">صورة (Image)</option>
+            <option value="video">فيديو (Video)</option>
+            <option value="link">رابط (Link)</option>
+          </select>
+        </div>
+        <div id="newsMediaFieldWrap">
+          <label for="newsMediaUrl" id="newsMediaLabel">رابط أو ملف الصورة:</label>
+          <input type="text" id="newsMediaUrl" placeholder="https://... أو /uploads/..." oninput="renderNewsLivePreview()" />
+          <input type="file" id="newsMediaFile" accept="image/*,video/*" onchange="handleNewsFileUpload(event)" style="margin-top:6px;" />
+          <small id="newsMediaStatus" style="color:var(--cyan); display:block; margin-top:4px;"></small>
+        </div>
+        <div id="newsLinkFieldWrap">
+          <label for="newsExternalLink">رابط الخبر أو المصدر (اختياري أو أساسي للرابط):</label>
+          <input type="url" id="newsExternalLink" placeholder="https://example.com/news" oninput="renderNewsLivePreview()" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label for="newsSummary">تفاصيل / نص الخبر:</label>
+        <textarea id="newsSummary" rows="3" placeholder="اكتب تفاصيل الخبر هنا..." oninput="renderNewsLivePreview()" required></textarea>
+      </div>
+
+      <div class="news-preview-box" id="newsLivePreview">
+        <div style="color:var(--cyan); font-size:0.85rem; font-weight:bold;">معاينة الخبر قبل الحفظ:</div>
+        <div id="newsPreviewBody" style="margin-top:6px; color:#cbd5e1; font-size:0.9rem;">لا توجد معاينة بعد.</div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button type="submit" class="btn btn-green" id="saveNewsBtn">💾 حفظ الخبر</button>
+        <button type="button" class="btn btn-dark" onclick="resetNewsForm()">↩️ إلغاء التعديل / تفريغ</button>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>النوع</th>
+            <th>العنوان</th>
+            <th>المحتوى / الرابط</th>
+            <th>التفاصيل</th>
+            <th>خيارات التعديل</th>
+          </tr>
+        </thead>
+        <tbody id="newsTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. تعديل من نحن والإضافة ورقم التحويل -->
+  <section id="panel-info" class="section-panel">
+    <h2 class="section-title">تعديل (من نحن) و(الإضافة) و(رقم التحويل)</h2>
+    <form id="siteInfoForm" onsubmit="saveSiteInfoSettings(event)">
+      <div class="form-grid">
+        <div>
+          <label for="transferNumberInput">رقم التحويل:</label>
+          <input type="text" id="transferNumberInput" placeholder="مثال: 770000000 أو رقم الحساب/المحفظة" required />
+        </div>
+        <div>
+          <label for="transferChannelInput">وسيلة التحويل / اسم المستفيد:</label>
+          <input type="text" id="transferChannelInput" placeholder="مثال: كريمي / جيب - باسم SABA-NIME" />
+        </div>
+        <div>
+          <label for="additionNoteInput">نص الإضافة / ملاحظة الإضافة:</label>
+          <input type="text" id="additionNoteInput" placeholder="مثال: يرجى إرسال إشعار التحويل مع رقم الطلب" required />
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label for="aboutUsInput">من نحن:</label>
+        <textarea id="aboutUsInput" rows="4" placeholder="اكتب نبذة (من نحن) الخاصة بالمتجر..." required></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="submit" class="btn btn-green">💾 حفظ بيانات (من نحن) و(الإضافة) و(رقم التحويل)</button>
+        <button type="button" class="btn btn-dark" onclick="loadSiteInfoForm()">↩️ استعادة المحفوظ</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 4. تعديل الشخصيات -->
+  <section id="panel-characters" class="section-panel">
+    <h2 class="section-title" id="charFormTitle">إضافة وتعديل الشخصيات</h2>
+    <form id="characterForm" onsubmit="saveCharacter(event)">
+      <input type="hidden" id="editCharId" />
+      <div class="form-grid">
+        <div>
+          <label for="charName">اسم الشخصية:</label>
+          <input type="text" id="charName" placeholder="مثال: كيلوا زولديك" required />
+        </div>
+        <div>
+          <label for="charAnime">اسم الأنمي:</label>
+          <input type="text" id="charAnime" placeholder="مثال: القناص" required />
+        </div>
+        <div>
+          <label for="charImg">رابط صورة الشخصية أو رفع صورة:</label>
+          <input type="text" id="charImg" placeholder="https://... أو /uploads/..." required />
+          <input type="file" id="charImgFile" accept="image/*" onchange="handleGenericUpload(event, 'charImg', 'charImgStatus')" style="margin-top:6px;" />
+          <small id="charImgStatus" style="color:var(--cyan); display:block; margin-top:4px;"></small>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label for="charJp">عبارة / نطق ياباني:</label>
+          <input type="text" id="charJp" placeholder="مثال: 神速！" />
+        </div>
+        <div>
+          <label for="charBio">نبذة أو دور الشخصية:</label>
+          <input type="text" id="charBio" placeholder="مثال: سريع البرق" />
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="submit" class="btn btn-green" id="saveCharBtn">💾 حفظ الشخصية</button>
+        <button type="button" class="btn btn-dark" onclick="resetCharacterForm()">↩️ إلغاء التعديل / تفريغ</button>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الصورة</th>
+            <th>الشخصية</th>
+            <th>الأنمي</th>
+            <th>العبارة اليابانية</th>
+            <th>النبذة</th>
+            <th>خيارات التعديل</th>
+          </tr>
+        </thead>
+        <tbody id="charactersTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. تعديل التبويبات -->
+  <section id="panel-tabs" class="section-panel">
+    <h2 class="section-title" id="tabFormTitle">إضافة وتعديل تبويبات الموقع</h2>
+    <form id="tabForm" onsubmit="saveCustomTab(event)">
+      <input type="hidden" id="editTabId" />
+      <div class="form-grid">
+        <div>
+          <label for="tabTitle">عنوان التبويب:</label>
+          <input type="text" id="tabTitle" placeholder="مثال: ⭐ الشخصيات المميزة" required />
+        </div>
+        <div>
+          <label for="tabTheme">ثيم التبويب عند الفتح:</label>
+          <select id="tabTheme">
+            <option value="fire">ناري أحمر (Fire)</option>
+            <option value="tanjiro">تانجيرو أخضر (Tanjiro)</option>
+            <option value="luffy">لوفي بحري أزرق (Luffy)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label for="tabContentText">محتوى / وصف التبويب:</label>
+        <textarea id="tabContentText" rows="3" placeholder="اكتب النص أو الوصف الذي يظهر داخل هذا التبويب..." required></textarea>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="submit" class="btn btn-green" id="saveTabBtn">💾 حفظ التبويب</button>
+        <button type="button" class="btn btn-dark" onclick="resetTabForm()">↩️ إلغاء التعديل / تفريغ</button>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>عنوان التبويب</th>
+            <th>الثيم</th>
+            <th>المحتوى</th>
+            <th>خيارات التعديل</th>
+          </tr>
+        </thead>
+        <tbody id="tabsTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. تعديل الربح والخسارة وتحديد عدد العملاء -->
+  <section id="panel-analytics" class="section-panel">
+    <h2 class="section-title">تعديل معدل الربح والخسارة وتحديد عدد العملاء</h2>
+
+    <div class="form-grid">
+      <div>
+        <label for="clientsCountInput">تحديد / تعديل عدد العملاء:</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="number" id="clientsCountInput" min="0" placeholder="0" style="flex:1; min-width:140px;" />
+          <button type="button" class="btn btn-cyan" onclick="saveClientsCount()">✏️ حفظ عدد العملاء</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="financeForm" onsubmit="saveFinanceEntry(event)" style="margin-top:12px;">
+      <input type="hidden" id="editFinId" />
+      <div class="form-grid">
+        <div>
+          <label for="finLabel">الفترة أو البيان:</label>
+          <input type="text" id="finLabel" placeholder="مثال: الأسبوع 1" required />
+        </div>
+        <div>
+          <label for="finProfit">الربح (ر.س):</label>
+          <input type="number" id="finProfit" min="0" step="any" placeholder="1200" required />
+        </div>
+        <div>
+          <label for="finLoss">الخسارة (ر.س):</label>
+          <input type="number" id="finLoss" min="0" step="any" placeholder="300" required />
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="submit" class="btn btn-green" id="saveFinBtn">📊 حفظ نقطة في الرسم البياني</button>
+        <button type="button" class="btn btn-dark" onclick="resetFinanceForm()">↩️ إلغاء التعديل</button>
+        <button type="button" class="btn btn-cyan" onclick="resetFinanceDefault()">♻️ استعادة الافتراضي</button>
+      </div>
+    </form>
+
+    <div class="chart-box">
+      <canvas id="profitLossChart" width="900" height="290"></canvas>
+      <div class="legend-row">
+        <span><i class="dot" style="background:#4ade80;"></i> الربح</span>
+        <span><i class="dot" style="background:#f87171;"></i> الخسارة</span>
+        <span><i class="dot" style="background:#facc15;"></i> صافي الربح/الخسارة</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الفترة / البيان</th>
+            <th>الربح</th>
+            <th>الخسارة</th>
+            <th>الصافي</th>
+            <th>خيارات التعديل</th>
+          </tr>
+        </thead>
+        <tbody id="financeTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. تعديل الأيقونة وفيديو البنر وصوت الموقع والنغمة الهادئة -->
+  <section id="panel-media" class="section-panel">
+    <h2 class="section-title">تعديل أيقونة الموقع وفيديو البنر وصوت الموقع والنغمة الهادئة</h2>
+
+    <div class="form-grid">
+      <div>
+        <label for="siteIconFile">تعديل أيقونة الموقع (رفع صورة أو رابط):</label>
+        <input type="file" id="siteIconFile" accept="image/*" onchange="handleSiteIconUpload(event)" />
+        <input type="text" id="siteIconUrlInput" placeholder="أو أدخل مسار/رابط الأيقونة"
+               oninput="updateIconPreviewFromInput()" style="margin-top:6px;" />
+        <small id="siteIconStatus" style="color:var(--cyan); display:block; margin-top:4px;"></small>
+      </div>
+
+      <div>
+        <label for="siteVideoFile">تعديل فيديو البنر (رفع ملف فيديو أو رابط MP4):</label>
+        <input type="file" id="siteVideoFile" accept="video/*" onchange="handleGenericUpload(event, 'siteVideoUrlInput', 'siteVideoStatus')" />
+        <input type="text" id="siteVideoUrlInput" placeholder="أو أدخل مسار/رابط الفيديو" style="margin-top:6px;" />
+        <small id="siteVideoStatus" style="color:var(--cyan); display:block; margin-top:4px;"></small>
+      </div>
+
+      <div>
+        <label for="siteAudioEnabledSelect">تعديل صوت الموقع الافتراضي:</label>
+        <select id="siteAudioEnabledSelect">
+          <option value="true">🔊 الصوت مفعل افتراضياً</option>
+          <option value="false">🔇 الصوت مكتوم افتراضياً</option>
+        </select>
+        <label for="siteAudioVolumeRange" style="margin-top:10px;">تعديل مستوى صوت الموقع (<span id="volumeLabel">80%</span>):</label>
+        <input type="range" id="siteAudioVolumeRange" min="0" max="100" value="80"
+               oninput="document.getElementById('volumeLabel').innerText = this.value + '%'" />
+      </div>
+    </div>
+
+    <div class="form-grid" style="margin-top:8px;">
+      <div>
+        <label for="calmMusicStyleSelect">🎵 نوع النغمة الهادئة للمتجر:</label>
+        <select id="calmMusicStyleSelect" onchange="toggleCalmCustomMusicInput()">
+          <option value="sakura_piano">بيانو ساكورا الهادئ (Sakura Piano)</option>
+          <option value="rain_lofi">لوفاي المطر الهادئ (Rain Lo-Fi)</option>
+          <option value="kyoto_koto">كوتو كيوتو الياباني (Kyoto Koto)</option>
+          <option value="custom_file">ملف صوتي مخصص (MP3 / WAV)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="calmMusicVolumeRange">🎚️ مستوى النغمة الهادئة (<span id="calmVolumeLabel">35%</span>):</label>
+        <input type="range" id="calmMusicVolumeRange" min="0" max="100" value="35"
+               oninput="document.getElementById('calmVolumeLabel').innerText = this.value + '%'" />
+      </div>
+
+      <div id="calmCustomMusicWrap" style="display:none;">
+        <label for="calmMusicFile">ملف أو رابط النغمة الهادئة المخصصة:</label>
+        <input type="file" id="calmMusicFile" accept="audio/*" onchange="handleGenericUpload(event, 'calmMusicUrlInput', 'calmMusicStatus')" />
+        <input type="text" id="calmMusicUrlInput" placeholder="أو ضع رابط/مسار ملف النغمة" style="margin-top:6px;" />
+        <small id="calmMusicStatus" style="color:var(--cyan); display:block; margin-top:4px;"></small>
+      </div>
+    </div>
+
+    <div class="preview-media">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <img id="mediaIconPreview" src="images/logo.png" alt="معاينة الأيقونة"
+             style="width:54px; height:54px; border-radius:12px; object-fit:cover; border:1.5px solid var(--gold);"
+             onerror="this.src='https://placehold.co/80x80/111827/facc15?text=SN'" />
+        <span style="color:#cbd5e1; font-size:0.9rem;">معاينة أيقونة الموقع</span>
+        <button type="button" class="btn btn-cyan btn-sm" onclick="testSiteSound()">🔊 تجربة صوت الموقع</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="previewCalmMusic()">🎵 معاينة النغمة الهادئة</button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="stopCalmMusicPreview()">⏹️ إيقاف النغمة</button>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <button type="button" class="btn btn-green" onclick="saveMediaSettings()">💾 حفظ تعديلات الأيقونة والفيديو والصوت والنغمة</button>
+    </div>
+  </section>
+</div>
+
+<div class="lock-overlay active" id="lockOverlay">
+  <div class="lock-box">
+    <h3 style="color:var(--gold); margin-bottom:10px;">🔐 لوحة المدير مقفلة</h3>
+    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">أدخل كلمة المرور للمتابعة</p>
+    <input type="password" id="unlockPassInput" placeholder="أدخل كلمة المرور..." autocomplete="off"
+           oncopy="return false;" oncut="return false;" onpaste="return false;"
+           style="margin-bottom:12px;"
+           onkeydown="if(event.key==='Enter') unlockAdminPanel();" />
+    <button type="button" class="btn btn-gold" onclick="unlockAdminPanel()" style="width:100%;">دخول اللوحة</button>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<footer>
+  صُمم بواسطة <strong>إسماعيل الصوفي</strong> | لوحة إدارة SABA-NIME &copy; 2026
+</footer>
+
+<script>
+  const API_URL = '/api/data';
+  const UPLOAD_URL = '/api/upload';
+  const LOCK_SECRET = '77EAEA@66';
+
+  const KEYS = {
+    store: 'saba_store_products',
+    trade: 'saba_trade_products',
+    news: 'saba_news_items',
+    siteInfo: 'saba_site_info',
+    characters: 'saba_characters_list',
+    customTabs: 'saba_custom_tabs',
+    clients: 'saba_clients_count',
+    finance: 'saba_finance_records',
+    media: 'saba_media_settings',
+    adminPass: 'saba_admin_passcode'
+  };
+
+  const DEFAULT_STORE = [
+    { id: 1, name: "مجسم حركي ناروتو أوزوماكي", category: "مجسمات", price: 500, img: "https://www.gkfigure.com/cdn/shop/files/1_a819f351-bbcf-4f49-8b5f-f5a507b6aa4d.jpg?v=1717517790&width=533", jpSpeech: "だってばよ！俺はうずまきナルト、火影になる男だ！", arMeaning: "داتّيبايو! أنا ناروتو أوزوماكي، الرجل الذي سيصبح الهوكاجي!", sound: "", voiceType: "naruto" },
+    { id: 2, name: "مجسم حركي لوفي الجير الخامس", category: "مجسمات", price: 500, img: "https://i5.walmartimages.com/asr/32ba9a4d-ec4d-4d26-b15d-b865b7a79861.0687e16c1c526207dfeab78a5ae3027d.jpeg", jpSpeech: "海賊王に俺はなる！", arMeaning: "أنا من سيصبح ملك القراصنة!", sound: "", voiceType: "luffy" },
+    { id: 3, name: "مجسم حركي رورونوا زورو", category: "مجسمات", price: 500, img: "https://www.sideshow.com/cdn-cgi/image/height=850,quality=90,f=auto/https://www.sideshow.com/storage/product-images/916017/jimei-palace-marvel-roronoa-zoro-premium-version-statue-gallery-6aa06921d93f0.jpg", jpSpeech: "三刀流！世界一の剣豪になる！", arMeaning: "أسلوب السيوف الثلاثة! سأصبح أعظم سياف في العالم!", sound: "", voiceType: "zoro" },
+    { id: 4, name: "مجسم حركي تانجيرو كامادو", category: "مجسمات", price: 500, img: "https://i.ebayimg.com/images/g/aZMAAOSwvRdhzKzo/s-l1200.jpg", jpSpeech: "ヒノカミ神楽！絶対に諦めない！", arMeaning: "هينوكامي كاغورا! لن أستسلم أبداً!", sound: "", voiceType: "tanjiro" }
+  ];
+
+  const DEFAULT_TRADE = [
+    { id: 101, name: "مجسم حركي لوفي مستعمل بحالة ممتازة", category: "مجسمات", price: 100, img: "https://i5.walmartimages.com/asr/32ba9a4d-ec4d-4d26-b15d-b865b7a79861.0687e16c1c526207dfeab78a5ae3027d.jpeg", jpSpeech: "ゴムゴムの冒険だ！", arMeaning: "مغامرة مطاطية جديدة!", sound: "", voiceType: "luffy" }
+  ];
+
+  const DEFAULT_NEWS = [
+    {
+      id: 1,
+      title: "إطلاق قسم الأخبار والتحديثات في SABA-NIME",
+      type: "link",
+      mediaUrl: "",
+      linkUrl: "index.html",
+      summary: "تابع أحدث المجسمات والشخصيات والعروض المباشرة للمتجر."
+    }
+  ];
+
+  const DEFAULT_SITE_INFO = {
+    aboutUs: "متجر SABA-NIME لعشاق الأنمي والمجسمات والشخصيات والتبادل.",
+    additionNote: "يمكنك إضافة ملاحظات الطلب أو تفاصيل التوصيل قبل تأكيد العملية.",
+    transferNumber: "",
+    transferChannel: ""
+  };
+
+  const DEFAULT_CHARACTERS = [
+    { id: 1, name: "تانجيرو كامادو", anime: "قاتل الشياطين", img: "https://i.ebayimg.com/images/g/aZMAAOSwvRdhzKzo/s-l1200.jpg", jp: "ヒノカミ神楽！", bio: "سياف يقاتل لحماية أخته نيزوكو" },
+    { id: 2, name: "مونكي دي لوفي", anime: "ون بيس", img: "https://i5.walmartimages.com/asr/32ba9a4d-ec4d-4d26-b15d-b865b7a79861.0687e16c1c526207dfeab78a5ae3027d.jpeg", jp: "海賊王に俺はなる！", bio: "قائد قراصنة قبعة القش" }
+  ];
+
+  const DEFAULT_TABS = [
+    { id: 1, title: "⭐ الشخصيات المميزة", theme: "luffy", content: "استكشف أشهر شخصيات الأنمي وعباراتهم الشهيرة في متجر SABA-NIME." }
+  ];
+
+  const DEFAULT_FINANCE = [
+    { id: 1, label: "الأسبوع 1", profit: 1500, loss: 350 },
+    { id: 2, label: "الأسبوع 2", profit: 2300, loss: 500 },
+    { id: 3, label: "الأسبوع 3", profit: 1900, loss: 650 },
+    { id: 4, label: "الأسبوع 4", profit: 3200, loss: 400 }
+  ];
+
+  const DEFAULT_MEDIA = {
+    iconUrl: "صور/IMG-20261201-WA7866.jpg",
+    videoUrl: "الاصوات/c17cd39bcc025df37928ca774a01888b_1776956561283.mp4",
+    audioEnabled: true,
+    volume: 80,
+    musicStyle: "sakura_piano",
+    musicUrl: "",
+    calmVolume: 35
+  };
+
+  let calmPreviewTimer = null;
+  let calmPreviewAudio = null;
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+    } catch (_) {
+      return JSON.parse(JSON.stringify(fallback));
+    }
+  }
+
+  function saveJSON(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {
+      console.warn('تعذر الحفظ في localStorage بسبب حجم البيانات:', e);
+    }
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toastBox');
+    el.innerText = msg;
+    el.classList.add('show');
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function sanitizeUrl(url) {
+    const trimmed = String(url || '').trim();
+    if (!trimmed) return '';
+    if (
+      trimmed.startsWith('https://') ||
+      trimmed.startsWith('http://') ||
+      trimmed.startsWith('/') ||
+      trimmed.startsWith('data:image/') ||
+      trimmed.startsWith('data:video/') ||
+      trimmed.startsWith('data:audio/') ||
+      /^[a-zA-Z0-9_\-./]+$/.test(trimmed)
+    ) {
+      return trimmed;
+    }
+    return '';
+  }
+
+  async function uploadMediaFile(file) {
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const res = await fetch(UPLOAD_URL, { method: 'POST', body: formData });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ok && data.url) {
+          return { url: data.url, uploadedToServer: true };
+        }
+      }
+    } catch (_) {}
+
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = ev => resolve(ev.target.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+    return { url: dataUrl, uploadedToServer: false };
+  }
+
+  async function handleGenericUpload(event, targetInputId, statusId) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById(statusId);
+    if (statusEl) statusEl.innerText = '⏳ جاري رفع الملف: ' + file.name + '...';
+
+    const result = await uploadMediaFile(file);
+    const inputEl = document.getElementById(targetInputId);
+    if (inputEl) inputEl.value = result.url;
+
+    if (statusEl) {
+      statusEl.innerText = result.uploadedToServer
+        ? ('✅ تم رفع الملف للسيرفر: ' + result.url)
+        : ('✅ تم تجهيز الملف محلياً: ' + file.name);
+    }
+  }
+
+  async function handleNewsFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById('newsMediaStatus');
+    if (statusEl) statusEl.innerText = '⏳ جاري رفع ملف الخبر: ' + file.name + '...';
+
+    const result = await uploadMediaFile(file);
+    document.getElementById('newsMediaUrl').value = result.url;
+    if (file.type.startsWith('video/')) {
+      document.getElementById('newsType').value = 'video';
+    } else if (file.type.startsWith('image/')) {
+      document.getElementById('newsType').value = 'image';
+    }
+    toggleNewsInputMode();
+    renderNewsLivePreview();
+
+    if (statusEl) {
+      statusEl.innerText = result.uploadedToServer
+        ? ('✅ تم رفع الملف للسيرفر: ' + result.url)
+        : ('✅ تم تجهيز الملف محلياً: ' + file.name);
+    }
+  }
+
+  async function handleSiteIconUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById('siteIconStatus');
+    if (statusEl) statusEl.innerText = '⏳ جاري رفع الأيقونة...';
+
+    const result = await uploadMediaFile(file);
+    document.getElementById('siteIconUrlInput').value = result.url;
+    document.getElementById('mediaIconPreview').src = result.url;
+    document.getElementById('adminHeaderIcon').src = result.url;
+
+    if (statusEl) {
+      statusEl.innerText = result.uploadedToServer
+        ? ('✅ تم رفع الأيقونة: ' + result.url)
+        : ('✅ تم تجهيز الأيقونة: ' + file.name);
+    }
+  }
+
+  function updateIconPreviewFromInput() {
+    const val = sanitizeUrl(document.getElementById('siteIconUrlInput').value);
+    if (val) {
+      document.getElementById('mediaIconPreview').src = val;
+      document.getElementById('adminHeaderIcon').src = val;
+    }
+  }
+
+  async function loadAllFromServer() {
+    try {
+      const res = await fetch(API_URL, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+
+      if (Array.isArray(data.store)) saveJSON(KEYS.store, data.store);
+      if (Array.isArray(data.trade)) saveJSON(KEYS.trade, data.trade);
+      if (Array.isArray(data.news)) saveJSON(KEYS.news, data.news);
+      if (data.siteInfo && typeof data.siteInfo === 'object') {
+        saveJSON(KEYS.siteInfo, { ...DEFAULT_SITE_INFO, ...data.siteInfo });
+        loadSiteInfoForm();
+      }
+      if (Array.isArray(data.characters)) saveJSON(KEYS.characters, data.characters);
+      if (Array.isArray(data.customTabs)) saveJSON(KEYS.customTabs, data.customTabs);
+      if (Array.isArray(data.finance)) saveJSON(KEYS.finance, data.finance);
+      if (typeof data.clientsCount !== 'undefined') {
+        localStorage.setItem(KEYS.clients, String(data.clientsCount));
+        document.getElementById('clientsCountInput').value = data.clientsCount;
+      }
+      if (data.media && typeof data.media === 'object') {
+        saveJSON(KEYS.media, { ...DEFAULT_MEDIA, ...data.media });
+        loadMediaForm();
+      }
+
+      renderFiguresTable();
+      renderNewsTable();
+      renderCharactersTable();
+      renderTabsTable();
+      renderFinanceAll();
+      updateDashboardStats();
+    } catch (err) {
+      console.warn('يعمل محلياً لعدم توفر السيرفر:', err);
+    }
+  }
+
+  async function syncAllToServer(showNotice = true) {
+    const syncBtn = document.getElementById('syncNowBtn');
+    if (syncBtn) syncBtn.disabled = true;
+
+    const payload = {
+      store: loadJSON(KEYS.store, DEFAULT_STORE),
+      trade: loadJSON(KEYS.trade, DEFAULT_TRADE),
+      news: loadJSON(KEYS.news, DEFAULT_NEWS),
+      siteInfo: loadJSON(KEYS.siteInfo, DEFAULT_SITE_INFO),
+      characters: loadJSON(KEYS.characters, DEFAULT_CHARACTERS),
+      customTabs: loadJSON(KEYS.customTabs, DEFAULT_TABS),
+      clientsCount: Number(localStorage.getItem(KEYS.clients) || 0),
+      finance: loadJSON(KEYS.finance, DEFAULT_FINANCE),
+      media: loadJSON(KEYS.media, DEFAULT_MEDIA)
+    };
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      if (out.ok && showNotice) {
+        toast('تم الحفظ الفعلي على السيرفر ✅');
+      }
+    } catch (err) {
+      if (showNotice) {
+        toast('تم الحفظ محلياً (تحقق من تشغيل سيرفر بايثون)');
+      }
+    } finally {
+      if (syncBtn) syncBtn.disabled = false;
+    }
+  }
+
+  function switchAdminTab(panelId, btn) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+    const targetPanel = document.getElementById(panelId);
+    if (targetPanel) targetPanel.classList.add('active');
+    const activeBtn = btn || document.querySelector(`.admin-tab-btn[data-panel="${panelId}"]`);
+    if (activeBtn) activeBtn.classList.add('active');
+    if (panelId === 'panel-analytics') drawProfitLossChart();
+    if (panelId === 'panel-news') renderNewsLivePreview();
+  }
+
+  function updateDashboardStats() {
+    const store = loadJSON(KEYS.store, DEFAULT_STORE);
+    const trade = loadJSON(KEYS.trade, DEFAULT_TRADE);
+    const news = loadJSON(KEYS.news, DEFAULT_NEWS);
+    const tabs = loadJSON(KEYS.customTabs, DEFAULT_TABS);
+    const clients = Number(localStorage.getItem(KEYS.clients) || 0);
+    const finance = loadJSON(KEYS.finance, DEFAULT_FINANCE);
+
+    const totalProfit = finance.reduce((sum, r) => sum + Number(r.profit || 0), 0);
+    const totalLoss = finance.reduce((sum, r) => sum + Number(r.loss || 0), 0);
+    const net = totalProfit - totalLoss;
+
+    document.getElementById('statClients').innerText = clients;
+    document.getElementById('statProfit').innerText = totalProfit.toLocaleString() + ' ر.س';
+    document.getElementById('statLoss').innerText = totalLoss.toLocaleString() + ' ر.س';
+    const netEl = document.getElementById('statNet');
+    netEl.innerText = net.toLocaleString() + ' ر.س';
+    netEl.style.color = net >= 0 ? '#4ade80' : '#f87171';
+
+    document.getElementById('statCounts').innerText = `${store.length + trade.length} / ${news.length} / ${tabs.length}`;
+  }
+
+  function toggleFigCategory() {
+    const sec = document.getElementById('figSection').value;
+    document.getElementById('figCatWrap').style.display = sec === 'trade' ? 'none' : 'block';
+  }
+
+  function clearFigureAudio() {
+    document.getElementById('figAudioFile').value = '';
+    document.getElementById('figAudioUrl').value = '';
+    document.getElementById('figAudioStatus').innerText = 'تم إزالة الصوت المخصص (سيستخدم النطق الياباني / النبرة)';
+  }
+
+  function previewFigureAudio() {
+    const voiceType = document.getElementById('figVoiceType').value;
+    const jpText = document.getElementById('figJpSpeech').value.trim();
+    const audioSrc = sanitizeUrl(document.getElementById('figAudioUrl').value);
+
+    if (audioSrc) {
+      const audio = new Audio(audioSrc);
+      audio.play().catch(() => playTonePreview(voiceType));
+      return;
+    }
+
+    playTonePreview(voiceType);
+    if ('speechSynthesis' in window && jpText) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(jpText);
+      u.lang = 'ja-JP';
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function playTonePreview(type = 'default') {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const map = {
+      naruto: [440, 554.37, 659.25, 880],
+      luffy: [261.63, 329.63, 392, 523.25],
+      zoro: [196, 246.94, 293.66, 392],
+      tanjiro: [392, 493.88, 587.33],
+      deathnote: [146.83, 130.81, 110],
+      default: [440, 587]
+    };
+    (map[type] || map.default).forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type === 'zoro' || type === 'deathnote' ? 'sawtooth' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now + i * 0.07);
+      gain.gain.setValueAtTime(0.14, now + i * 0.07);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.07);
+      osc.stop(now + i * 0.07 + 0.2);
+    });
+  }
+
+  async function saveFigureItem(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editFigId').value;
+    const prevSec = document.getElementById('editFigSection').value;
+    const nextSec = document.getElementById('figSection').value;
+    const category = nextSec === 'trade' ? 'مجسمات' : document.getElementById('figCategory').value;
+
+    const store = loadJSON(KEYS.store, DEFAULT_STORE);
+    const trade = loadJSON(KEYS.trade, DEFAULT_TRADE);
+
+    const item = {
+      id: editId ? Number(editId) : Date.now(),
+      name: document.getElementById('figName').value.trim(),
+      category,
+      price: Number(document.getElementById('figPrice').value),
+      img: document.getElementById('figImg').value.trim(),
+      voiceType: document.getElementById('figVoiceType').value,
+      jpSpeech: document.getElementById('figJpSpeech').value.trim(),
+      arMeaning: document.getElementById('figArMeaning').value.trim(),
+      sound: document.getElementById('figAudioUrl').value.trim()
+    };
+
+    if (editId) {
+      const oldList = prevSec === 'trade' ? trade : store;
+      const idx = oldList.findIndex(x => x.id === Number(editId));
+      if (idx !== -1) oldList.splice(idx, 1);
+    }
+
+    (nextSec === 'trade' ? trade : store).unshift(item);
+    saveJSON(KEYS.store, store);
+    saveJSON(KEYS.trade, trade);
+
+    resetFigureForm();
+    renderFiguresTable();
+    updateDashboardStats();
+    await syncAllToServer(true);
+  }
+
+  function editFigureItem(sec, id) {
+    const list = sec === 'trade' ? loadJSON(KEYS.trade, DEFAULT_TRADE) : loadJSON(KEYS.store, DEFAULT_STORE);
+    const item = list.find(x => x.id === id);
+    if (!item) return;
+
+    document.getElementById('editFigId').value = item.id;
+    document.getElementById('editFigSection').value = sec;
+    document.getElementById('figName').value = item.name;
+    document.getElementById('figSection').value = sec;
+    document.getElementById('figCategory').value = item.category || 'مجسمات';
+    document.getElementById('figPrice').value = item.price;
+    document.getElementById('figImg').value = item.img;
+    document.getElementById('figVoiceType').value = item.voiceType || 'naruto';
+    document.getElementById('figJpSpeech').value = item.jpSpeech || '';
+    document.getElementById('figArMeaning').value = item.arMeaning || '';
+    document.getElementById('figAudioUrl').value = item.sound || '';
+    document.getElementById('figAudioStatus').innerText = item.sound ? ('🔊 الصوت الحالي: ' + item.sound) : '';
+
+    document.getElementById('figureFormTitle').innerText = 'تعديل المجسم والصوت: ' + item.name;
+    document.getElementById('saveFigBtn').innerText = '💾 تحديث المجسم والصوت';
+    toggleFigCategory();
+    window.scrollTo({ top: 140, behavior: 'smooth' });
+  }
+
+  async function deleteFigureItem(sec, id) {
+    const key = sec === 'trade' ? KEYS.trade : KEYS.store;
+    const fallback = sec === 'trade' ? DEFAULT_TRADE : DEFAULT_STORE;
+    saveJSON(key, loadJSON(key, fallback).filter(x => x.id !== id));
+    renderFiguresTable();
+    updateDashboardStats();
+    await syncAllToServer(true);
+  }
+
+  function resetFigureForm() {
+    document.getElementById('figureForm').reset();
+    document.getElementById('editFigId').value = '';
+    document.getElementById('editFigSection').value = 'store';
+    document.getElementById('figImgStatus').innerText = '';
+    document.getElementById('figAudioStatus').innerText = '';
+    document.getElementById('figureFormTitle').innerText = 'إضافة أو تعديل مجسم / منتج مع الصوت';
+    document.getElementById('saveFigBtn').innerText = '💾 حفظ المجسم والصوت';
+    toggleFigCategory();
+  }
+
+  function renderFiguresTable() {
+    const store = loadJSON(KEYS.store, DEFAULT_STORE).map(i => ({ ...i, _sec: 'store', _secLabel: 'المتجر' }));
+    const trade = loadJSON(KEYS.trade, DEFAULT_TRADE).map(i => ({ ...i, _sec: 'trade', _secLabel: 'التبادل' }));
+    const all = [...store, ...trade];
+
+    document.getElementById('figuresTableBody').innerHTML = all.map(item => `
+      <tr>
+        <td><img class="thumb" src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" onerror="this.src='https://placehold.co/60x60/1e293b/facc15?text=SN'" /></td>
+        <td><strong>${escapeHtml(item.name)}</strong></td>
+        <td>${escapeHtml(item._secLabel)} / ${escapeHtml(item.category || 'مجسمات')}</td>
+        <td class="price-text">${Number(item.price)} ر.س</td>
+        <td>${item.sound ? '🔊 صوت مخصص' : escapeHtml(item.voiceType || 'بدون')}</td>
+        <td>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="editFigureItem('${item._sec}', ${Number(item.id)})">✏️ تعديل الصوت والمجسم</button>
+          <button type="button" class="btn btn-sm" onclick="deleteFigureItem('${item._sec}', ${Number(item.id)})">حذف</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function toggleNewsInputMode() {
+    const type = document.getElementById('newsType').value;
+    const label = document.getElementById('newsMediaLabel');
+    const fileInput = document.getElementById('newsMediaFile');
+    const urlInput = document.getElementById('newsMediaUrl');
+    const linkInput = document.getElementById('newsExternalLink');
+
+    if (type === 'image') {
+      label.innerText = 'رابط أو ملف الصورة:';
+      fileInput.accept = 'image/*';
+      urlInput.placeholder = 'https://... أو /uploads/news.jpg';
+      linkInput.required = false;
+    } else if (type === 'video') {
+      label.innerText = 'رابط أو ملف الفيديو:';
+      fileInput.accept = 'video/*';
+      urlInput.placeholder = 'https://... أو /uploads/news.mp4';
+      linkInput.required = false;
+    } else {
+      label.innerText = 'صورة مصغرة للرابط (اختياري):';
+      fileInput.accept = 'image/*';
+      urlInput.placeholder = 'رابط صورة للخبر (اختياري)';
+      linkInput.required = true;
+    }
+  }
+
+  function renderNewsLivePreview() {
+    const title = escapeHtml(document.getElementById('newsTitle').value.trim() || 'عنوان الخبر');
+    const type = document.getElementById('newsType').value;
+    const mediaUrl = sanitizeUrl(document.getElementById('newsMediaUrl').value);
+    const linkUrl = sanitizeUrl(document.getElementById('newsExternalLink').value);
+    const summary = escapeHtml(document.getElementById('newsSummary').value.trim());
+
+    let mediaHtml = '';
+    if (type === 'image' && mediaUrl) {
+      mediaHtml = `<img src="${mediaUrl}" alt="${title}" onerror="this.style.display='none'" />`;
+    } else if (type === 'video' && mediaUrl) {
+      mediaHtml = `<video src="${mediaUrl}" controls preload="metadata"></video>`;
+    } else if (type === 'link' && mediaUrl) {
+      mediaHtml = `<img src="${mediaUrl}" alt="${title}" onerror="this.style.display='none'" />`;
+    }
+
+    const linkHtml = linkUrl
+      ? `<div style="margin-top:8px;"><a href="${linkUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">🔗 فتح الرابط المرفق</a></div>`
+      : '';
+
+    document.getElementById('newsPreviewBody').innerHTML = `
+      <div style="color:var(--gold); font-weight:bold;">${title}</div>
+      <p style="margin-top:4px;">${summary}</p>
+      ${mediaHtml}
+      ${linkHtml}
+    `;
+  }
+
+  async function saveNewsItem(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editNewsId').value;
+    const type = document.getElementById('newsType').value;
+    const mediaUrl = document.getElementById('newsMediaUrl').value.trim();
+    const linkUrl = document.getElementById('newsExternalLink').value.trim();
+
+    if (type === 'image' && !mediaUrl) {
+      alert('يرجى إدخال رابط صورة أو رفع ملف صورة للخبر');
+      return;
+    }
+    if (type === 'video' && !mediaUrl) {
+      alert('يرجى إدخال رابط فيديو أو رفع ملف فيديو للخبر');
+      return;
+    }
+    if (type === 'link' && !linkUrl) {
+      alert('يرجى إدخال رابط الخبر');
+      return;
+    }
+
+    const newsList = loadJSON(KEYS.news, DEFAULT_NEWS);
+    const item = {
+      id: editId ? Number(editId) : Date.now(),
+      title: document.getElementById('newsTitle').value.trim(),
+      type,
+      mediaUrl,
+      linkUrl,
+      summary: document.getElementById('newsSummary').value.trim(),
+      updatedAt: new Date().toLocaleDateString('ar-YE')
+    };
+
+    if (editId) {
+      const idx = newsList.findIndex(n => n.id === Number(editId));
+      if (idx !== -1) newsList[idx] = item;
+    } else {
+      newsList.unshift(item);
+    }
+
+    saveJSON(KEYS.news, newsList);
+    resetNewsForm();
+    renderNewsTable();
+    updateDashboardStats();
+    await syncAllToServer(true);
+  }
+
+  function editNewsItem(id) {
+    const item = loadJSON(KEYS.news, DEFAULT_NEWS).find(n => n.id === id);
+    if (!item) return;
+
+    document.getElementById('editNewsId').value = item.id;
+    document.getElementById('newsTitle').value = item.title || '';
+    document.getElementById('newsType').value = item.type || 'image';
+    document.getElementById('newsMediaUrl').value = item.mediaUrl || '';
+    document.getElementById('newsExternalLink').value = item.linkUrl || '';
+    document.getElementById('newsSummary').value = item.summary || '';
+    document.getElementById('newsFormTitle').innerText = 'تعديل الخبر: ' + (item.title || '');
+    document.getElementById('saveNewsBtn').innerText = '💾 تحديث الخبر';
+    toggleNewsInputMode();
+    renderNewsLivePreview();
+    window.scrollTo({ top: 140, behavior: 'smooth' });
+  }
+
+  async function deleteNewsItem(id) {
+    saveJSON(KEYS.news, loadJSON(KEYS.news, DEFAULT_NEWS).filter(n => n.id !== id));
+    renderNewsTable();
+    updateDashboardStats();
+    await syncAllToServer(true);
+  }
+
+  function resetNewsForm() {
+    document.getElementById('newsForm').reset();
+    document.getElementById('editNewsId').value = '';
+    document.getElementById('newsMediaStatus').innerText = '';
+    document.getElementById('newsFormTitle').innerText = 'إضافة أو تعديل خبر (صورة / فيديو / رابط)';
+    document.getElementById('saveNewsBtn').innerText = '💾 حفظ الخبر';
+    toggleNewsInputMode();
+    renderNewsLivePreview();
+  }
+
+  function renderNewsTable() {
+    const typeLabels = {
+      image: '🖼️ صورة',
+      video: '🎬 فيديو',
+      link: '🔗 رابط'
+    };
+    const newsList = loadJSON(KEYS.news, DEFAULT_NEWS);
+
+    document.getElementById('newsTableBody').innerHTML = newsList.map(n => {
+      const safeMedia = sanitizeUrl(n.mediaUrl);
+      const safeLink = sanitizeUrl(n.linkUrl);
+      let resourceCell = '—';
+      if (n.type === 'image' && safeMedia) {
+        resourceCell = `<img class="thumb" src="${safeMedia}" alt="${escapeHtml(n.title)}" onerror="this.style.display='none'" />`;
+      } else if (n.type === 'video' && safeMedia) {
+        resourceCell = `<span style="color:var(--cyan);">ملف/رابط فيديو</span>`;
+      } else if (safeLink) {
+        resourceCell = `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">فتح الرابط</a>`;
+      }
+
+      return `
+        <tr>
+          <td>${typeLabels[n.type] || escapeHtml(n.type)}</td>
+          <td><strong>${escapeHtml(n.title)}</strong></td>
+          <td>${resourceCell}</td>
+          <td>${escapeHtml(n.summary)}</td>
+          <td>
+            <button type="button" class="btn btn-cyan btn-sm" onclick="editNewsItem(${Number(n.id)})">✏️ تعديل</button>
+            <button type="button" class="btn btn-sm" onclick="deleteNewsItem(${Number(n.id)})">حذف</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function loadSiteInfoForm() {
+    const info = { ...DEFAULT_SITE_INFO, ...loadJSON(KEYS.siteInfo, DEFAULT_SITE_INFO) };
+    document.getElementById('transferNumberInput').value = info.transferNumber || '';
+    document.getElementById('transferChannelInput').value = info.transferChannel || '';
+    document.getElementById('additionNoteInput').value = info.additionNote || '';
+    document.getElementById('aboutUsInput').value = info.aboutUs || '';
+  }
+
+  async function saveSiteInfoSettings(e) {
+    e.preventDefault();
+    const info = {
+      transferNumber: document.getElementById('transferNumberInput').value.trim(),
+      transferChannel: document.getElementById('transferChannelInput').value.trim(),
+      additionNote: document.getElementById('additionNoteInput').value.trim(),
+      aboutUs: document.getElementById('aboutUsInput').value.trim()
+    };
+    saveJSON(KEYS.siteInfo, info);
+    await syncAllToServer(true);
+  }
+
+  async function saveCharacter(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editCharId').value;
+    const chars = loadJSON(KEYS.characters, DEFAULT_CHARACTERS);
+    const entry = {
+      id: editId ? Number(editId) : Date.now(),
+      name: document.getElementById('charName').value.trim(),
+      anime: document.getElementById('charAnime').value.trim(),
+      img: document.getElementById('charImg').value.trim(),
+      jp: document.getElementById('charJp').value.trim(),
+      bio: document.getElementById('charBio').value.trim()
+    };
+
+    if (editId) {
+      const idx = chars.findIndex(c => c.id === Number(editId));
+      if (idx !== -1) chars[idx] = entry;
+    } else {
+      chars.unshift(entry);
+    }
+
+    saveJSON(KEYS.characters, chars);
+    resetCharacterForm();
+    renderCharactersTable();
+    updateDashboardStats();
+    await syncAllToServer(true);
+  }
+
+  function editCharacter(id) {
+    const c = loadJSON(KEYS.characters, DEFAULT_CHARACTERS).find(x => x.id === id);
+    if (!c) return;
+    document.getElementById('editCharId').value = c.id;
+    document.getElementById('charName').value = c.name;
+    document.getElementById('charAnime').value = c.anime;
+    document.getElementById('charImg').value = c.img;
+    document.getElementById('charJp').value = c.jp || '';
+    document.getElementById('charBio').value = c.bio || '';
+    document.getElementById('charFormTitle').innerText = 'تعديل الشخصية: ' + c.name;
+    document.getElementById('saveCharBtn').innerText = '💾 تحديث الشخصية';
+  }
+
+  async function deleteCharacter(id) {
+    saveJSON(KEYS.characters, loadJSON(KEYS.characters, DEFAULT_CHARACTERS).filter(x => x.id !== id));
+    renderCharactersTable();
+    updateDashboardStats();
+    await syncAllToServer(true);
+  }
+
+  function resetCharacterForm() {
+    document.getElementById('characterForm').reset();
+    document.getElementById('editCharId').value = '';
+    document.getElementById('charImgStatus').innerText = '';
+    document.getElementById('charFormTitle').innerText = 'إضافة وتعديل الشخصيات';
+    document.getElementById('saveCharBtn').innerText = '💾 حفظ الشخصية';
+  }
+
+  function renderCharactersTable() {
+    const chars = loadJSON(KEYS.characters, DEFAULT_CHARACTERS);
+    document.getElementById('charactersTableBody').innerHTML = chars.map(c => `
+      <tr>
+        <td><img class="thumb" src="${escapeHtml(c.img)}" alt="${escapeHtml(c.name)}" onerror="this.src='https://placehold.co/60x60/1e293b/facc15?text=CH'" /></td>
+        <td><strong>${escapeHtml(c.name)}</strong></td>
+        <td>${escapeHtml(c.anime)}</td>
+        <td style="color:var(--cyan);">${escapeHtml(c.jp || '-')}</td>
+        <td>${escapeHtml(c.bio || '-')}</td>
+        <td>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="editCharacter(${Number(c.id)})">✏️ تعديل</button>
+          <button type="button" class="btn btn-sm" onclick="deleteCharacter(${Number(c.id)})">حذف</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function saveCustomTab(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editTabId').value;
+    const tabs = loadJSON(KEYS.customTabs, DEFAULT_TABS);
+    const entry = {
+      id: editId ? Number(editId) : Date.now(),
+      title: document.getElementById('tabTitle').value.trim(),
+      theme: document.getElementById('tabTheme').value,
+      content: document.getElementById('tabContentText').value.trim()
+    };
+
+    if (editId) {
+      const idx = tabs.findIndex(t => t.id === Number(editId));
+      if (idx !== -1) tabs[idx] = entry;
+    } else {
+      tabs.push(entry);
+    }
+
+    saveJSON(KEYS.customTabs, tabs);
+    resetTabForm();
+    renderTabsTable();
+    updateDashboardStats();
+    await syncAllToServer(true);
+  }
+
+  function editCustomTab(id) {
+    const t = loadJSON(KEYS.customTabs, DEFAULT_TABS).find(x => x.id === id);
+    if (!t) return;
+    document.getElementById('editTabId').value = t.id;
+    document.getElementById('tabTitle').value = t.title;
+    document.getElementById('tabTheme').value = t.theme;
+    document.getElementById('tabContentText').value = t.content;
+    document.getElementById('tabFormTitle').innerText = 'تعديل التبويب: ' + t.title;
+    document.getElementById('saveTabBtn').innerText = '💾 تحديث التبويب';
+  }
+
+  async function deleteCustomTab(id) {
+    saveJSON(KEYS.customTabs, loadJSON(KEYS.customTabs, DEFAULT_TABS).filter(x => x.id !== id));
+    renderTabsTable();
+    updateDashboardStats();
+    await syncAllToServer(true);
+  }
+
+  function resetTabForm() {
+    document.getElementById('tabForm').reset();
+    document.getElementById('editTabId').value = '';
+    document.getElementById('tabFormTitle').innerText = 'إضافة وتعديل تبويبات الموقع';
+    document.getElementById('saveTabBtn').innerText = '💾 حفظ التبويب';
+  }
+
+  function renderTabsTable() {
+    const tabs = loadJSON(KEYS.customTabs, DEFAULT_TABS);
+    document.getElementById('tabsTableBody').innerHTML = tabs.map(t => `
+      <tr>
+        <td><strong>${escapeHtml(t.title)}</strong></td>
+        <td>${escapeHtml(t.theme)}</td>
+        <td>${escapeHtml(t.content)}</td>
+        <td>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="editCustomTab(${Number(t.id)})">✏️ تعديل</button>
+          <button type="button" class="btn btn-sm" onclick="deleteCustomTab(${Number(t.id)})">حذف</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function saveClientsCount() {
+    const val = Math.max(0, Number(document.getElementById('clientsCountInput').value || 0));
+    localStorage.setItem(KEYS.clients, String(val));
+    updateDashboardStats();
+    await syncAllToServer(true);
+  }
+
+  async function saveFinanceEntry(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editFinId').value;
+    const records = loadJSON(KEYS.finance, DEFAULT_FINANCE);
+    const entry = {
+      id: editId ? Number(editId) : Date.now(),
+      label: document.getElementById('finLabel').value.trim(),
+      profit: Number(document.getElementById('finProfit').value || 0),
+      loss: Number(document.getElementById('finLoss').value || 0)
+    };
+
+    if (editId) {
+      const idx = records.findIndex(r => r.id === Number(editId));
+      if (idx !== -1) records[idx] = entry;
+    } else {
+      records.push(entry);
+    }
+
+    saveJSON(KEYS.finance, records);
+    resetFinanceForm();
+    renderFinanceAll();
+    await syncAllToServer(true);
+  }
+
+  function editFinanceEntry(id) {
+    const r = loadJSON(KEYS.finance, DEFAULT_FINANCE).find(x => x.id === id);
+    if (!r) return;
+    document.getElementById('editFinId').value = r.id;
+    document.getElementById('finLabel').value = r.label;
+    document.getElementById('finProfit').value = r.profit;
+    document.getElementById('finLoss').value = r.loss;
+    document.getElementById('saveFinBtn').innerText = '💾 تحديث النقطة';
+  }
+
+  async function deleteFinanceEntry(id) {
+    saveJSON(KEYS.finance, loadJSON(KEYS.finance, DEFAULT_FINANCE).filter(r => r.id !== id));
+    renderFinanceAll();
+    await syncAllToServer(true);
+  }
+
+  function resetFinanceForm() {
+    document.getElementById('financeForm').reset();
+    document.getElementById('editFinId').value = '';
+    document.getElementById('saveFinBtn').innerText = '📊 حفظ نقطة في الرسم البياني';
+  }
+
+  async function resetFinanceDefault() {
+    saveJSON(KEYS.finance, DEFAULT_FINANCE);
+    resetFinanceForm();
+    renderFinanceAll();
+    await syncAllToServer(true);
+  }
+
+  function renderFinanceAll() {
+    const records = loadJSON(KEYS.finance, DEFAULT_FINANCE);
+    document.getElementById('financeTableBody').innerHTML = records.map(r => {
+      const net = Number(r.profit) - Number(r.loss);
+      return `
+        <tr>
+          <td><strong>${escapeHtml(r.label)}</strong></td>
+          <td class="price-text">${Number(r.profit).toLocaleString()} ر.س</td>
+          <td class="loss-text">${Number(r.loss).toLocaleString()} ر.س</td>
+          <td style="color:${net >= 0 ? '#facc15' : '#f87171'}; font-weight:bold;">${net.toLocaleString()} ر.س</td>
+          <td>
+            <button type="button" class="btn btn-cyan btn-sm" onclick="editFinanceEntry(${Number(r.id)})">✏️ تعديل</button>
+            <button type="button" class="btn btn-sm" onclick="deleteFinanceEntry(${Number(r.id)})">حذف</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+    updateDashboardStats();
+    drawProfitLossChart();
+  }
+
+  function drawProfitLossChart() {
+    const canvas = document.getElementById('profitLossChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const records = loadJSON(KEYS.finance, DEFAULT_FINANCE);
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const padL = 55, padR = 25, padT = 25, padB = 45;
+    const plotW = canvas.width - padL - padR;
+    const plotH = canvas.height - padT - padB;
+
+    if (!records.length) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '15px Segoe UI';
+      ctx.fillText('لا توجد بيانات مالية لعرضها بعد', canvas.width / 2 - 90, canvas.height / 2);
+      return;
+    }
+
+    const maxVal = Math.max(100, ...records.flatMap(r => [Number(r.profit || 0), Number(r.loss || 0)]));
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '12px Segoe UI';
+
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + plotH - (plotH * i) / 4;
+      const val = Math.round((maxVal * i) / 4);
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(canvas.width - padR, y);
+      ctx.stroke();
+      ctx.fillText(String(val), 8, y + 4);
+    }
+
+    const groupW = plotW / records.length;
+    const barW = Math.min(28, groupW * 0.28);
+    const netPoints = [];
+
+    records.forEach((r, idx) => {
+      const centerX = padL + groupW * idx + groupW / 2;
+      const pVal = Number(r.profit || 0);
+      const lVal = Number(r.loss || 0);
+      const netVal = pVal - lVal;
+
+      const pH = (pVal / maxVal) * plotH;
+      const lH = (lVal / maxVal) * plotH;
+
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(centerX - barW - 3, padT + plotH - pH, barW, pH);
+
+      ctx.fillStyle = '#f87171';
+      ctx.fillRect(centerX + 3, padT + plotH - lH, barW, lH);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(r.label, centerX - 24, canvas.height - 16);
+
+      const clampedNet = Math.max(0, netVal);
+      netPoints.push({
+        x: centerX,
+        y: padT + plotH - (clampedNet / maxVal) * plotH
+      });
+    });
+
+    if (netPoints.length > 1) {
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      netPoints.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.stroke();
+
+      netPoints.forEach(pt => {
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+  }
+
+  function toggleCalmCustomMusicInput() {
+    const style = document.getElementById('calmMusicStyleSelect').value;
+    document.getElementById('calmCustomMusicWrap').style.display =
+      style === 'custom_file' ? 'block' : 'none';
+  }
+
+  function stopCalmMusicPreview() {
+    if (calmPreviewTimer) {
+      clearInterval(calmPreviewTimer);
+      calmPreviewTimer = null;
+    }
+    if (calmPreviewAudio) {
+      calmPreviewAudio.pause();
+      calmPreviewAudio = null;
+    }
+  }
+
+  function previewCalmMusic() {
+    stopCalmMusicPreview();
+    const style = document.getElementById('calmMusicStyleSelect').value;
+    const volRatio = Math.max(0, Math.min(1, Number(document.getElementById('calmMusicVolumeRange').value || 35) / 100));
+    const musicSrc = sanitizeUrl(document.getElementById('calmMusicUrlInput').value);
+
+    if (style === 'custom_file' && musicSrc) {
+      calmPreviewAudio = new Audio(musicSrc);
+      calmPreviewAudio.volume = volRatio;
+      calmPreviewAudio.play().catch(() => {});
+      return;
+    }
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!window.__adminCalmCtx) window.__adminCalmCtx = new AudioCtx();
+    const ctx = window.__adminCalmCtx;
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+    const scales = {
+      sakura_piano: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33],
+      rain_lofi: [220.00, 261.63, 293.66, 329.63, 392.00, 440.00],
+      kyoto_koto: [293.66, 329.63, 392.00, 440.00, 587.33, 659.25]
+    };
+    const notes = scales[style] || scales.sakura_piano;
+
+    const playCalmStep = () => {
+      const freq = notes[Math.floor(Math.random() * notes.length)];
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = style === 'kyoto_koto' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      const safeGain = Math.max(0.004, Math.min(0.13, volRatio * 0.13));
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(safeGain, now + 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 1.45);
+    };
+
+    playCalmStep();
+    calmPreviewTimer = setInterval(playCalmStep, 780);
+  }
+
+  function testSiteSound() {
+    const vol = Number(document.getElementById('siteAudioVolumeRange').value || 80) / 100;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+    gain.gain.setValueAtTime(Math.min(0.35, vol * 0.25), ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.36);
+  }
+
+  async function saveMediaSettings() {
+    const iconVal = document.getElementById('siteIconUrlInput').value.trim() || DEFAULT_MEDIA.iconUrl;
+    const videoVal = document.getElementById('siteVideoUrlInput').value.trim() || DEFAULT_MEDIA.videoUrl;
+    const musicUrlVal = document.getElementById('calmMusicUrlInput').value.trim();
+    const audioEnabled = document.getElementById('siteAudioEnabledSelect').value === 'true';
+    const volume = Number(document.getElementById('siteAudioVolumeRange').value || 80);
+    const musicStyle = document.getElementById('calmMusicStyleSelect').value;
+    const calmVolume = Number(document.getElementById('calmMusicVolumeRange').value || 35);
+
+    saveJSON(KEYS.media, {
+      iconUrl: iconVal,
+      videoUrl: videoVal,
+      audioEnabled,
+      volume,
+      musicStyle,
+      musicUrl: musicUrlVal,
+      calmVolume
+    });
+    document.getElementById('mediaIconPreview').src = iconVal;
+    document.getElementById('adminHeaderIcon').src = iconVal;
+    await syncAllToServer(true);
+  }
+
+  function loadMediaForm() {
+    const m = { ...DEFAULT_MEDIA, ...loadJSON(KEYS.media, DEFAULT_MEDIA) };
+    document.getElementById('siteIconUrlInput').value = m.iconUrl || '';
+    document.getElementById('siteVideoUrlInput').value = m.videoUrl || '';
+    document.getElementById('siteAudioEnabledSelect').value = String(m.audioEnabled !== false);
+    const vol = Number(m.volume ?? 80);
+    document.getElementById('siteAudioVolumeRange').value = vol;
+    document.getElementById('volumeLabel').innerText = vol + '%';
+
+    document.getElementById('calmMusicStyleSelect').value = m.musicStyle || 'sakura_piano';
+    const cVol = Number(m.calmVolume ?? 35);
+    document.getElementById('calmMusicVolumeRange').value = cVol;
+    document.getElementById('calmVolumeLabel').innerText = cVol + '%';
+    document.getElementById('calmMusicUrlInput').value = m.musicUrl || '';
+    toggleCalmCustomMusicInput();
+
+    if (m.iconUrl) {
+      document.getElementById('mediaIconPreview').src = m.iconUrl;
+      document.getElementById('adminHeaderIcon').src = m.iconUrl;
+    }
+  }
+
+  function openLockScreen() {
+    document.getElementById('unlockPassInput').value = '';
+    document.getElementById('lockOverlay').classList.add('active');
+    setTimeout(() => document.getElementById('unlockPassInput').focus(), 50);
+  }
+
+  function unlockAdminPanel() {
+    const inputEl = document.getElementById('unlockPassInput');
+    const entered = inputEl.value;
+    inputEl.value = '';
+    if (entered === LOCK_SECRET) {
+      document.getElementById('lockOverlay').classList.remove('active');
+      toast('تم فتح لوحة المدير');
+    } else {
+      alert('كلمة المرور غير صحيحة');
+    }
+  }
+
+  document.addEventListener('contextmenu', e => {
+    e.preventDefault();
+  });
+
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(evtName => {
+    document.addEventListener(evtName, e => {
+      if (e.target && e.target.id === 'unlockPassInput') {
+        e.preventDefault();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    const key = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 's', 'u', 'p'].includes(key)) {
+      e.preventDefault();
+    }
+  });
+
+  localStorage.setItem(KEYS.adminPass, LOCK_SECRET);
+  if (!localStorage.getItem(KEYS.store)) saveJSON(KEYS.store, DEFAULT_STORE);
+  if (!localStorage.getItem(KEYS.trade)) saveJSON(KEYS.trade, DEFAULT_TRADE);
+  if (!localStorage.getItem(KEYS.news)) saveJSON(KEYS.news, DEFAULT_NEWS);
+  if (!localStorage.getItem(KEYS.siteInfo)) saveJSON(KEYS.siteInfo, DEFAULT_SITE_INFO);
+  if (!localStorage.getItem(KEYS.characters)) saveJSON(KEYS.characters, DEFAULT_CHARACTERS);
+  if (!localStorage.getItem(KEYS.customTabs)) saveJSON(KEYS.customTabs, DEFAULT_TABS);
+  if (!localStorage.getItem(KEYS.finance)) saveJSON(KEYS.finance, DEFAULT_FINANCE);
+  if (!localStorage.getItem(KEYS.clients)) localStorage.setItem(KEYS.clients, '24');
+
+  document.getElementById('clientsCountInput').value = localStorage.getItem(KEYS.clients) || '24';
+
+  toggleFigCategory();
+  toggleNewsInputMode();
+  renderFiguresTable();
+  renderNewsTable();
+  renderNewsLivePreview();
+  loadSiteInfoForm();
+  renderCharactersTable();
+  renderTabsTable();
+  renderFinanceAll();
+  loadMediaForm();
+  updateDashboardStats();
+  loadAllFromServer();
+</script>
+</body>
+</html>

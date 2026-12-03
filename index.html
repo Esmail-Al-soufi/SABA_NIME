@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SABA-NIME | أول متجر أنمي في اليمن</title>
+  <style>
+    :root {
+      --bg-color: #140808;
+      --accent: #ff3b30;
+      --accent-glow: rgba(255, 59, 48, 0.5);
+      --card-bg: rgba(18, 22, 36, 0.92);
+      --text: #f5f7fa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+    body {
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 59, 48, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(250, 204, 21, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.14), transparent 50%),
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      color: var(--text);
+      transition: background 0.6s ease;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.tanjiro-theme {
+      background-color: #08120c;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(250, 204, 21, 0.12), transparent 45%),
+        linear-gradient(45deg, rgba(16, 185, 129, 0.14) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(16, 185, 129, 0.14) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(16, 185, 129, 0.14) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(16, 185, 129, 0.14) 75%);
+      background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px, 60px 60px, 60px 60px;
+      background-position: 0 0, 0 0, 0 0, 0 30px, 30px -30px, -30px 0px;
+    }
+
+    body.luffy-theme {
+      background-color: #051629;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(2, 132, 199, 0.25), transparent 55%),
+        repeating-linear-gradient(
+          -25deg,
+          rgba(56, 189, 248, 0.06) 0px,
+          rgba(56, 189, 248, 0.06) 2px,
+          transparent 2px,
+          transparent 26px
+        );
+      background-size: 100% 100%, 100% 100%, 100% 100%, 120px 120px;
+    }
+
+    body.luffy-theme .motivation-banner {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.24), rgba(250, 204, 21, 0.18));
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10, 12, 22, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--accent);
+      padding: 10px clamp(12px, 3vw, 24px);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .right-user-area {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      min-height: 38px;
+      flex-wrap: wrap;
+    }
+
+    .user-profile-chip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid #38bdf8;
+      padding: 4px 12px 4px 6px;
+      border-radius: 25px;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+      max-width: 100%;
+    }
+
+    .user-profile-chip.active {
+      display: inline-flex;
+    }
+
+    .user-profile-chip img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #facc15;
+      flex-shrink: 0;
+    }
+
+    .user-profile-chip span {
+      font-size: 0.86rem;
+      font-weight: bold;
+      color: #e0f2fe;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 140px;
+    }
+
+    .center-brand-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .site-logo-img {
+      width: clamp(34px, 6vw, 42px);
+      height: clamp(34px, 6vw, 42px);
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid #facc15;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+    }
+
+    .logo-text {
+      font-size: clamp(1.1rem, 3vw, 1.45rem);
+      font-weight: 900;
+      color: #facc15;
+      text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .left-controls-area {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      padding: 7px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: clamp(0.78rem, 2vw, 0.88rem);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.25s;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .icon-btn:hover {
+      background: #38bdf8;
+      color: #090d16;
+    }
+
+    .settings-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .settings-icon-btn {
+      color: #facc15;
+      border-color: #facc15;
+    }
+
+    .settings-icon-btn:hover {
+      background: #facc15;
+      color: #090d16;
+    }
+
+    .settings-dropdown {
+      display: none;
+      position: absolute;
+      top: 120%;
+      left: 0;
+      min-width: 200px;
+      background: #0f172a;
+      border: 1.5px solid #facc15;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      z-index: 500;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .settings-dropdown.show {
+      display: flex;
+    }
+
+    .dropdown-item {
+      background: #1e293b;
+      color: #f8fafc;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 9px;
+      text-align: right;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .dropdown-item:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: clamp(14px, 3vw, 25px) clamp(12px, 3vw, 20px) 10px;
+    }
+
+    .hero video {
+      width: 100%;
+      max-width: 1100px;
+      height: auto;
+      max-height: clamp(220px, 52vw, 440px);
+      object-fit: cover;
+      border-radius: clamp(12px, 2vw, 18px);
+      border: 2px solid #facc15;
+      box-shadow: 0 0 30px var(--accent-glow);
+      background: #090d16;
+    }
+
+    .video-audio-bar {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .motivation-banner {
+      margin: 14px auto 0;
+      max-width: 720px;
+      background: linear-gradient(90deg, rgba(255,59,48,0.2), rgba(56,189,248,0.2));
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+      font-weight: bold;
+      color: #fde047;
+    }
+
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 1120px;
+      margin: 18px auto 8px;
+      padding: 0 12px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      color: #fff;
+      border: 2px solid #334155;
+      padding: 10px clamp(12px, 2.5vw, 20px);
+      border-radius: 14px;
+      font-size: clamp(0.86rem, 2.2vw, 1rem);
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      min-height: 42px;
+    }
+
+    .tab-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: #fff;
+      box-shadow: 0 0 20px var(--accent-glow);
+      transform: scale(1.02);
+    }
+
+    .main-container {
+      flex: 1;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(16px, 3vw, 28px) clamp(12px, 3vw, 20px) 48px;
+    }
+
+    .tab-content { display: none; animation: fadeSlide 0.4s ease forwards; }
+    .tab-content.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.25rem, 3.5vw, 1.7rem);
+      border-right: 5px solid var(--accent);
+      padding-right: 12px;
+    }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter-btn {
+      background: var(--card-bg); color: #fff; border: 1px solid #334155;
+      padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold;
+      font-size: clamp(0.82rem, 2vw, 0.9rem);
+      min-height: 36px;
+    }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
+      gap: clamp(12px, 2vw, 20px);
+      position: relative;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: clamp(12px, 2vw, 16px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.25s, border-color 0.25s;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.dragging {
+      cursor: grabbing;
+      z-index: 999;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.65), 0 0 22px var(--accent-glow);
+      border-color: #facc15;
+    }
+
+    .card.speaking {
+      border-color: #38bdf8;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.75);
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 25px var(--accent-glow);
+      border-color: var(--accent);
+    }
+
+    .figure-stage {
+      width: 100%;
+      height: clamp(170px, 42vw, 215px);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: radial-gradient(circle at center, rgba(250, 204, 21, 0.14), rgba(9, 13, 22, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 700px;
+      pointer-events: none;
+    }
+
+    .kinetic-figure {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: figureIdleMotion 3.2s ease-in-out infinite;
+      transform-origin: center bottom;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .card.speaking .kinetic-figure {
+      animation: figureActionBurst 0.65s ease-in-out infinite;
+      filter: brightness(1.18) contrast(1.08);
+    }
+
+    @keyframes figureIdleMotion {
+      0%, 100% { transform: translateY(0px) scale(1) rotateZ(0deg); }
+      50% { transform: translateY(-6px) scale(1.02) rotateZ(1.2deg); }
+    }
+
+    @keyframes figureActionBurst {
+      0% { transform: scale(1.04) rotate(-2.5deg); }
+      50% { transform: scale(1.09) rotate(2.5deg); }
+      100% { transform: scale(1.04) rotate(-2.5deg); }
+    }
+
+    .voice-quote-box {
+      font-size: 0.83rem;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px dashed rgba(250, 204, 21, 0.35);
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin: 6px 0;
+      min-height: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .jp-sub {
+      font-weight: bold;
+      color: #38bdf8;
+      font-size: 0.8rem;
+    }
+
+    .price { color: #4ade80; font-size: clamp(1.05rem, 2.5vw, 1.2rem); font-weight: bold; margin: 6px 0; }
+    .sound-tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      background: var(--accent); color: #fff; border: none;
+      padding: 10px 16px; border-radius: 10px; cursor: pointer;
+      font-weight: bold; width: 100%; margin-top: 8px; transition: 0.2s;
+      font-size: clamp(0.88rem, 2.2vw, 0.96rem);
+      min-height: 40px;
+    }
+    .btn:hover { filter: brightness(1.15); }
+    .btn-blue { background: #0ea5e9; }
+
+    .news-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 18px;
+    }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .news-card img,
+    .news-card video {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 10px 0;
+      display: block;
+      background: #090d16;
+    }
+    .news-link-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #0284c7;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.88rem;
+    }
+    .news-link-btn:hover { filter: brightness(1.15); }
+
+    .flash-ring {
+      position: fixed;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff, #facc15, #ff3b30, transparent);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1);
+      animation: explode 0.6s ease-out forwards;
+      z-index: 9999;
+    }
+    @keyframes explode {
+      to { transform: translate(-50%, -50%) scale(12); opacity: 0; }
+    }
+
+    .form-box {
+      background: var(--card-bg); padding: clamp(16px, 3vw, 25px); border-radius: 16px;
+      border: 1px solid #334155; max-width: 650px; margin: auto;
+    }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; margin: 6px 0 13px;
+      background: #0f172a; border: 1px solid #334155; color: #fff; border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85); z-index: 1000;
+      justify-content: center; align-items: center; padding: 12px;
+      overflow-y: auto;
+    }
+    .modal-content {
+      background: #111827; border: 2px solid var(--accent);
+      padding: clamp(16px, 3.5vw, 25px); border-radius: 18px; width: 100%; max-width: 440px; position: relative;
+      max-height: 92dvh; overflow-y: auto;
+      animation: popScale 0.22s ease-out;
+    }
+    @keyframes popScale {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .close-modal {
+      position: absolute; top: 10px; left: 14px; font-size: 1.6rem; cursor: pointer; color: #94a3b8;
+      background: transparent; border: none; line-height: 1;
+    }
+    .payment-note {
+      background: rgba(250, 204, 21, 0.12); border: 1px dashed #facc15;
+      padding: 10px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 12px; color: #fde047;
+      line-height: 1.6;
+    }
+
+    .account-verified-banner {
+      display: none;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid #4ade80;
+      color: #bbf7d0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .account-verified-banner.active {
+      display: flex;
+    }
+
+    .avatar-preview {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #facc15;
+      display: block;
+      margin: 0 auto 12px;
+      background: #0f172a;
+    }
+
+    .contact-choice-btn {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      color: #fff;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+    .contact-choice-btn:hover { filter: brightness(1.15); }
+
+    footer {
+      background: #070910; border-top: 1px solid #1e293b;
+      padding: 18px 16px; text-align: center;
+    }
+    footer p { margin: 4px 0; color: #cbd5e1; font-size: 0.92rem; }
+
+    @media (max-width: 720px) {
+      header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .right-user-area, .center-brand-area, .left-controls-area {
+        justify-content: center;
+      }
+      .settings-dropdown {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<header>
+  <div class="right-user-area">
+    <div class="user-profile-chip" id="userProfileChip">
+      <img id="headerUserAvatar" src="" alt="صورة المستخدم" />
+      <span id="headerUserName"></span>
+    </div>
+  </div>
+
+  <div class="center-brand-area">
+    <img id="headerLogoImg" class="site-logo-img" src="images/logo.png" alt="شعار SABA-NIME"
+         onerror="if(this.src.includes('images/')){this.src='logo.png';}else{this.src='https://placehold.co/80x80/111827/facc15?text=SN';}" />
+    <div class="logo-text">SABA-NIME</div>
+  </div>
+
+  <div class="left-controls-area">
+    <button class="icon-btn" id="toggleSound">🎵 النغمة والصوت</button>
+
+    <div class="settings-wrapper" id="settingsWrapper">
+      <button class="icon-btn settings-icon-btn" onclick="toggleSettingsMenu()" title="الإعدادات">⚙️ الإعدادات</button>
+      <div class="settings-dropdown" id="settingsDropdown">
+        <button class="dropdown-item" id="menuAccountActionBtn" onclick="openCreateAccountModal()">👤 إنشاء حساب</button>
+        <button class="dropdown-item" onclick="openAboutModal()">ℹ️ من نحن</button>
+        <button class="dropdown-item" onclick="openContactModal()">📞 تواصل معنا</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <video id="siteBanner" autoplay loop playsinline controls preload="auto">
+    <source src="الاصوات/c17cd39bcc025df37928ca774a01888b_1776956561283.mp4" type="video/mp4" />
+    <source src="الاصوات/fdd2534b22fe47203efc20cdb8d2c95e_1777029845112.mp4" type="video/mp4" />
+    متصفحك لا يدعم تشغيل الفيديو.
+  </video>
+  <div class="video-audio-bar">
+    <button class="icon-btn" id="videoAudioToggleBtn" onclick="toggleBannerVideoAudio()">🔊 إيقاف/تشغيل صوت الفيديو</button>
+    <button class="icon-btn settings-icon-btn" id="videoPlayPauseBtn" onclick="toggleBannerVideoPlay()">⏸️ إيقاف مؤقت للفيديو</button>
+  </div>
+  <div class="motivation-banner" id="motivationText">
+    أهلاً بك يا بطل! 🔥 جاهز تصير ملك القراصنة؟
+  </div>
+</div>
+
+<div class="tabs-bar" id="tabsBar">
+  <button class="tab-btn active" onclick="switchTab('tab-store', 'fire', this)">🛒 المتجر</button>
+  <button class="tab-btn" onclick="switchTab('tab-custom', 'tanjiro', this)">🎨 اطلب مجسمك</button>
+  <button class="tab-btn" onclick="switchTab('tab-trade', 'luffy', this)">🔄 التبادل</button>
+  <button class="tab-btn" onclick="switchTab('tab-news', 'fire', this)">📰 أخبار الأنمي</button>
+</div>
+
+<div class="main-container" id="mainContainer">
+
+  <!-- التبويب 1: المتجر -->
+  <div id="tab-store" class="tab-content active">
+    <div class="section-header-row">
+      <h2 class="section-title">🛒 المتجر</h2>
+      <button class="icon-btn settings-icon-btn" onclick="resetDraggablePositions()">✋ إعادة ترتيب المجسمات</button>
+    </div>
+    <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:14px;">💡 الأصوات مخصصة للمجسمات فقط: اضغط على المجسم لينطق بالياباني، أو اسحبه لتحريكه في الشاشة!</p>
+    <div class="filters" id="categoryFilters">
+      <button class="filter-btn active" onclick="filterProducts('الكل', this)">الكل</button>
+      <button class="filter-btn" onclick="filterProducts('مجسمات', this)">مجسمات</button>
+      <button class="filter-btn" onclick="filterProducts('تيشيرتات', this)">تيشيرتات</button>
+      <button class="filter-btn" onclick="filterProducts('بوسترات', this)">بوسترات</button>
+      <button class="filter-btn" onclick="filterProducts('سلاسل', this)">سلاسل</button>
+    </div>
+    <div class="grid" id="productsGrid"></div>
+  </div>
+
+  <!-- التبويب 2: اطلب مجسمك -->
+  <div id="tab-custom" class="tab-content">
+    <h2 class="section-title">🎨 اطلب مجسمك الخاص</h2>
+    <div class="form-box">
+      <label for="custName">اسمك الكامل:</label>
+      <input type="text" id="custName" placeholder="اكتب اسمك هنا..." />
+      <label for="custPhone">رقم الجوال (واتساب):</label>
+      <input type="tel" id="custPhone" placeholder="77xxxxxxx" />
+      <label for="custDesc">وصف المجسم المطلوب:</label>
+      <textarea id="custDesc" rows="3" placeholder="اكتب اسم الشخصية والحجم المطلوب..."></textarea>
+      <label for="custImage">ارفع صورة مرجعية للمجسم:</label>
+      <input type="file" id="custImage" accept="image/*" />
+      <button class="btn" onclick="submitCustomOrder()">إرسال الطلب عبر واتساب 🔥</button>
+    </div>
+  </div>
+
+  <!-- التبويب 3: التبادل -->
+  <div id="tab-trade" class="tab-content">
+    <h2 class="section-title">🔄 قسم التبادل (مجسمات مستعملة للبيع)</h2>
+    <div class="grid" id="tradeGrid"></div>
+  </div>
+
+  <!-- التبويب 4: أخبار الأنمي -->
+  <div id="tab-news" class="tab-content">
+    <h2 class="section-title">📰 أخبار الأنمي</h2>
+    <div class="news-list" id="newsFeedContainer">
+      <div class="news-card">
+        <h3 style="color:#facc15; margin-bottom:10px; font-size:1.25rem;">🔥 الإعلان عن الموسم الجديد من قاتل الشياطين!</h3>
+        <p style="line-height:1.8; font-size:1rem;">ترقبوا أقوى المواجهات في قلعة اللانهاية مع تحريك أسطوري وتفاصيل مذهلة لعشاق تانجيرو والهاشيرا.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- نافذة إنشاء / تحديث حساب -->
+<div class="modal" id="createAccountModal">
+  <div class="modal-content" style="border-color:#38bdf8; text-align:center;">
+    <button class="close-modal" type="button" onclick="closeCreateAccountModal()">&times;</button>
+    <h3 style="color:#facc15; margin-bottom:12px;" id="accountModalTitle">👤 إنشاء حساب في SABA-NIME</h3>
+
+    <img id="previewUserImg" class="avatar-preview" src="https://placehold.co/100x100/1e293b/facc15?text=Avatar" alt="معاينة الصورة" />
+
+    <label for="newAccountName" style="display:block; text-align:right; font-size:0.9rem; color:#cbd5e1;">اسمك:</label>
+    <input type="text" id="newAccountName" placeholder="اكتب اسمك هنا..." />
+
+    <label for="newAccountPhone" style="display:block; text-align:right; font-size:0.9rem; color:#cbd5e1;">رقم الجوال (اختياري):</label>
+    <input type="tel" id="newAccountPhone" placeholder="77xxxxxxx" />
+
+    <label for="newAccountPhoto" style="display:block; text-align:right; font-size:0.9rem; color:#cbd5e1;">اختر صورتك الشخصية:</label>
+    <input type="file" id="newAccountPhoto" accept="image/*" onchange="previewSelectedPhoto(event)" />
+
+    <button class="btn btn-blue" type="button" id="saveAccountSubmitBtn" onclick="saveUserAccount()">حفظ الحساب والمتابعة 🚀</button>
+  </div>
+</div>
+
+<!-- نافذة من نحن -->
+<div class="modal" id="aboutModal">
+  <div class="modal-content" style="border-color:#38bdf8; text-align:center;">
+    <button class="close-modal" type="button" onclick="closeAboutModal()">&times;</button>
+    <h3 style="color:#facc15; margin-bottom:12px;">ℹ️ من نحن</h3>
+    <p id="popupAboutText" style="line-height:1.8; color:#e2e8f0; margin-bottom:14px;">
+      نحن SABA-NIME، أول متجر أنمي في اليمن يجمع بين عراقة الحضارة وعالم الأنمي.
+    </p>
+    <p style="font-size:0.88rem; color:#94a3b8;">صُمم بواسطة: <strong style="color:#facc15;">إسماعيل الصوفي</strong> | SABA-NIME</p>
+  </div>
+</div>
+
+<!-- نافذة تواصل معنا -->
+<div class="modal" id="contactModal">
+  <div class="modal-content" style="border-color:#10b981; text-align:center;">
+    <button class="close-modal" type="button" onclick="closeContactModal()">&times;</button>
+    <h3 style="color:#facc15; margin-bottom:10px;">📞 تواصل معنا</h3>
+    <p style="color:#cbd5e1; margin-bottom:14px;">اختر طريقة التواصل على الرقم <strong style="color:#4ade80;" id="contactPhoneDisplay">777821666</strong>:</p>
+    <a class="contact-choice-btn" id="whatsappContactLink" style="background:#16a34a;"
+       href="https://wa.me/967777821666?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20SABA-NIME%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85"
+       target="_blank" rel="noopener noreferrer">
+      💬 تواصل عبر واتساب (<span class="phone-text">777821666</span>)
+    </a>
+    <a class="contact-choice-btn" id="telContactLink" style="background:#0284c7;" href="tel:777821666">
+      📲 اتصال مباشر (<span class="phone-text">777821666</span>)
+    </a>
+    <p style="font-size:0.85rem; color:#94a3b8; margin-top:14px;">المصمم والمالك: <strong>إسماعيل الصوفي</strong></p>
+  </div>
+</div>
+
+<!-- نافذة الشراء -->
+<div class="modal" id="buyModal">
+  <div class="modal-content">
+    <button class="close-modal" type="button" onclick="closeBuyModal()">&times;</button>
+    <h3 style="color:#facc15; margin-bottom:10px;">⚡ إتمام الشراء</h3>
+    <p id="selectedItemText" style="margin-bottom:12px; font-weight:bold;"></p>
+
+    <div class="account-verified-banner" id="accountVerifiedBanner">
+      <span>✅ تم التحقق من حسابك: <strong id="verifiedAccountLabel"></strong></span>
+      <button type="button" onclick="openCreateAccountModal(true)"
+              style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; border-radius:8px; padding:4px 10px; font-size:0.78rem; cursor:pointer; font-weight:bold;">
+        تعديل الحساب
+      </button>
+    </div>
+
+    <div id="guestAccountHint" style="display:none; margin-bottom:10px; padding:9px 12px; border-radius:10px; background:rgba(56,189,248,0.12); border:1px solid #38bdf8; color:#bae6fd; font-size:0.85rem;">
+      لم تقم بإنشاء حساب بعد.
+      <button type="button" onclick="openCreateAccountModal(true)"
+              style="background:#0284c7; color:#fff; border:none; border-radius:7px; padding:4px 10px; margin-right:6px; cursor:pointer; font-weight:bold; font-size:0.8rem;">
+        إنشاء حساب الآن
+      </button>
+    </div>
+
+    <div id="buyerNameGroup">
+      <label for="buyerName" style="font-size:0.88rem; color:#cbd5e1;">الاسم الكامل:</label>
+      <input type="text" id="buyerName" placeholder="الاسم الكامل" />
+    </div>
+
+    <label for="buyerPhone" style="font-size:0.88rem; color:#cbd5e1;">رقم الجوال (77xxxxxxx):</label>
+    <input type="tel" id="buyerPhone" placeholder="رقم الجوال (77xxxxxxx)" />
+
+    <label for="buyerPass" style="font-size:0.88rem; color:#cbd5e1;">كلمة المرور لتأكيد الطلب:</label>
+    <input type="password" id="buyerPass" placeholder="كلمة المرور لحسابك" />
+
+    <label for="paymentMethod" style="font-size:0.88rem; color:#cbd5e1;">اختر طريقة الدفع:</label>
+    <select id="paymentMethod">
+      <option value="الكريمي">بنك الكريمي</option>
+      <option value="فلوسك">محفظة فلوسك</option>
+      <option value="ون كاش">محفظة ون كاش</option>
+      <option value="جيب">محفظة جيب</option>
+    </select>
+
+    <div class="payment-note" id="paymentNoteBox">
+      💳 التحويل مباشرة على الرقم: <strong id="transferNumberText">777821666</strong><br/>
+      <span id="additionNoteText">سيتم إرسال إشعار فوري بالطلب على واتساب الإدارة لتأكيد التحويل.</span>
+    </div>
+
+    <button class="btn" type="button" onclick="confirmOrder()">تأكيد الطلب وإرسال إشعار واتساب 🚀</button>
+  </div>
+</div>
+
+<footer>
+  <p>صُمم بواسطة <strong>إسماعيل الصوفي</strong> | SABA-NIME &copy; 2026</p>
+</footer>
+
+<script>
+  const API_URL = '/api/data';
+  const USER_ACCOUNT_KEY = 'saba_user_profile';
+
+  const storeProducts = [
+    {
+      id: 1,
+      name: "مجسم حركي ناروتو أوزوماكي",
+      category: "مجسمات",
+      price: 500,
+      img: "https://www.gkfigure.com/cdn/shop/files/1_a819f351-bbcf-4f49-8b5f-f5a507b6aa4d.jpg?v=1717517790&width=533",
+      jpSpeech: "だってばよ！俺はうずまきナルト、火影になる男だ！",
+      arMeaning: "داتّيبايو! أنا ناروتو أوزوماكي، الرجل الذي سيصبح الهوكاجي!",
+      sound: "",
+      voiceType: "naruto"
+    },
+    {
+      id: 2,
+      name: "مجسم حركي لوفي الجير الخامس",
+      category: "مجسمات",
+      price: 500,
+      img: "https://i5.walmartimages.com/asr/32ba9a4d-ec4d-4d26-b15d-b865b7a79861.0687e16c1c526207dfeab78a5ae3027d.jpeg",
+      jpSpeech: "海賊王に俺はなる！",
+      arMeaning: "أنا من سيصبح ملك القراصنة!",
+      sound: "",
+      voiceType: "luffy"
+    },
+    {
+      id: 3,
+      name: "مجسم حركي رورونوا زورو",
+      category: "مجسمات",
+      price: 500,
+      img: "https://www.sideshow.com/cdn-cgi/image/height=850,quality=90,f=auto/https://www.sideshow.com/storage/product-images/916017/jimei-palace-marvel-roronoa-zoro-premium-version-statue-gallery-6aa06921d93f0.jpg",
+      jpSpeech: "三刀流！世界一の剣豪になる！",
+      arMeaning: "أسلوب السيوف الثلاثة! سأصبح أعظم سياف في العالم!",
+      sound: "",
+      voiceType: "zoro"
+    },
+    {
+      id: 4,
+      name: "مجسم حركي تانجيرو كامادو",
+      category: "مجسمات",
+      price: 500,
+      img: "https://i.ebayimg.com/images/g/aZMAAOSwvRdhzKzo/s-l1200.jpg",
+      jpSpeech: "ヒノカミ神楽！絶対に諦めない！",
+      arMeaning: "هينوكامي كاغورا! لن أستسلم أبداً!",
+      sound: "",
+      voiceType: "tanjiro"
+    },
+    {
+      id: 5,
+      name: "مجسم حركي بطل دث نوت (لايت وريوك)",
+      category: "مجسمات",
+      price: 500,
+      img: "https://i.ebayimg.com/images/g/3KAAAOSwUqhiBgJf/s-l1200.jpg",
+      jpSpeech: "私が正義だ。新世界の神になる。",
+      arMeaning: "أنا العدالة.. سأصبح إله العالم الجديد.",
+      sound: "",
+      voiceType: "deathnote"
+    },
+    {
+      id: 6,
+      name: "مجسم حركي صغير للمكتب",
+      category: "مجسمات",
+      price: 100,
+      img: "https://www.gkfigure.com/cdn/shop/files/1_a819f351-bbcf-4f49-8b5f-f5a507b6aa4d.jpg?v=1717517790&width=533",
+      jpSpeech: "行くぞ！サバアニメ！",
+      arMeaning: "هيا بنا! إلى متجر سبأ أنمي!",
+      sound: "",
+      voiceType: "naruto"
+    },
+    {
+      id: 7,
+      name: "تيشيرت أنمي ساموراي أسود",
+      category: "تيشيرتات",
+      price: 400,
+      img: "https://i.etsystatic.com/53678074/r/il/e02fe7/6223569485/il_fullxfull.6223569485_e5vd.jpg",
+      sound: ""
+    },
+    {
+      id: 8,
+      name: "تيشيرت زورو أوفرسايز",
+      category: "تيشيرتات",
+      price: 400,
+      img: "https://animemart.in/cdn/shop/files/Roronoa_Zoro_Oversized_T-Shirt_Back.jpg?v=1775286713",
+      sound: ""
+    },
+    {
+      id: 9,
+      name: "تيشيرت ناروتو هوكاجي",
+      category: "تيشيرتات",
+      price: 400,
+      img: "https://i.etsystatic.com/53678074/r/il/e02fe7/6223569485/il_fullxfull.6223569485_e5vd.jpg",
+      sound: ""
+    },
+    {
+      id: 10,
+      name: "تيشيرت دث نوت الخاص",
+      category: "تيشيرتات",
+      price: 400,
+      img: "https://animemart.in/cdn/shop/files/Roronoa_Zoro_Oversized_T-Shirt_Back.jpg?v=1775286713",
+      sound: ""
+    },
+    {
+      id: 11,
+      name: "سلسلة أنمي مزدوجة",
+      category: "سلاسل",
+      price: 100,
+      img: "https://i.etsystatic.com/43931911/r/il/f55b61/6842503317/il_570xN.6842503317_t1ys.jpg",
+      sound: ""
+    },
+    {
+      id: 12,
+      name: "بوستر أنمي فني كبير",
+      category: "بوسترات",
+      price: 100,
+      img: "https://i.etsystatic.com/43931911/r/il/f55b61/6842503317/il_570xN.6842503317_t1ys.jpg",
+      sound: ""
+    }
+  ];
+
+  const tradeProducts = [
+    {
+      id: 101,
+      name: "مجسم حركي لوفي مستعمل بحالة ممتازة",
+      category: "مجسمات",
+      price: 100,
+      img: "https://i5.walmartimages.com/asr/32ba9a4d-ec4d-4d26-b15d-b865b7a79861.0687e16c1c526207dfeab78a5ae3027d.jpeg",
+      jpSpeech: "ゴムゴムの冒険だ！",
+      arMeaning: "مغامرة مطاطية جديدة!",
+      sound: "",
+      voiceType: "luffy"
+    },
+    {
+      id: 102,
+      name: "مجسم حركي ناروتو مستعمل نظيف",
+      category: "مجسمات",
+      price: 100,
+      img: "https://www.gkfigure.com/cdn/shop/files/1_a819f351-bbcf-4f49-8b5f-f5a507b6aa4d.jpg?v=1717517790&width=533",
+      jpSpeech: "螺旋丸！諦めるな！",
+      arMeaning: "راسينغان! لا تستسلم!",
+      sound: "",
+      voiceType: "naruto"
+    }
+  ];
+
+  let activeTransferNumber = "777821666";
+  let activeAdditionNote = "سيتم إرسال إشعار فوري بالطلب على واتساب الإدارة لتأكيد التحويل.";
+
+  let currentProduct = null;
+  let pendingOrderAfterAccount = false;
+  let audioEnabled = true;
+  let tempAvatarDataUrl = "";
+  let startupChimePlayed = false;
+
+  let siteMusicConfig = {
+    enabled: true,
+    style: "sakura_piano",
+    musicUrl: "",
+    volume: 35
+  };
+  let calmLoopTimer = null;
+  let calmAudioPlayer = null;
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function sanitizeUrl(url) {
+    const trimmed = String(url || '').trim();
+    if (!trimmed) return '';
+    if (
+      trimmed.startsWith('https://') ||
+      trimmed.startsWith('http://') ||
+      trimmed.startsWith('/') ||
+      trimmed.startsWith('data:image/') ||
+      trimmed.startsWith('data:video/') ||
+      trimmed.startsWith('data:audio/') ||
+      /^[a-zA-Z0-9_\-./]+$/.test(trimmed)
+    ) {
+      return trimmed;
+    }
+    return '';
+  }
+
+  function readLocalFallback(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function getSavedAccount() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(USER_ACCOUNT_KEY));
+      if (parsed && typeof parsed.name === 'string' && parsed.name.trim()) {
+        return {
+          name: parsed.name.trim(),
+          phone: (parsed.phone || '').trim(),
+          avatar: parsed.avatar || ''
+        };
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function applySiteInfoData(info) {
+    if (!info || typeof info !== 'object') return;
+    if (info.aboutUs) {
+      const aboutEl = document.getElementById('popupAboutText');
+      if (aboutEl) aboutEl.innerText = info.aboutUs;
+    }
+    if (info.transferNumber) {
+      activeTransferNumber = info.transferNumber.trim();
+      const tEl = document.getElementById('transferNumberText');
+      if (tEl) tEl.innerText = activeTransferNumber;
+
+      const phoneDisp = document.getElementById('contactPhoneDisplay');
+      if (phoneDisp) phoneDisp.innerText = activeTransferNumber;
+
+      document.querySelectorAll('.phone-text').forEach(el => {
+        el.innerText = activeTransferNumber;
+      });
+
+      const telLink = document.getElementById('telContactLink');
+      if (telLink) telLink.href = 'tel:' + encodeURIComponent(activeTransferNumber);
+
+      const digitsOnly = activeTransferNumber.replace(/\D/g, '');
+      const waNumber = digitsOnly.startsWith('967') ? digitsOnly : ('967' + digitsOnly);
+      const waLink = document.getElementById('whatsappContactLink');
+      if (waLink && digitsOnly) {
+        waLink.href = `https://wa.me/${waNumber}?text=` + encodeURIComponent('مرحباً SABA-NIME، أريد التواصل معكم');
+      }
+    }
+    if (info.additionNote) {
+      activeAdditionNote = info.additionNote.trim();
+      const channelText = info.transferChannel ? ` (${info.transferChannel.trim()})` : '';
+      const addEl = document.getElementById('additionNoteText');
+      if (addEl) addEl.innerText = activeAdditionNote + channelText;
+    }
+  }
+
+  function applyNewsListData(newsList) {
+    const container = document.getElementById('newsFeedContainer');
+    if (!container || !Array.isArray(newsList) || !newsList.length) return;
+
+    container.innerHTML = newsList.map(n => {
+      const safeMedia = sanitizeUrl(n.mediaUrl);
+      const safeLink = sanitizeUrl(n.linkUrl);
+      let mediaHtml = '';
+
+      if (n.type === 'image' && safeMedia) {
+        mediaHtml = `<img src="${safeMedia}" alt="${escapeHtml(n.title)}" loading="lazy" />`;
+      } else if (n.type === 'video' && safeMedia) {
+        mediaHtml = `<video src="${safeMedia}" controls preload="metadata"></video>`;
+      } else if (safeMedia) {
+        mediaHtml = `<img src="${safeMedia}" alt="${escapeHtml(n.title)}" loading="lazy" onerror="this.style.display='none'" />`;
+      }
+
+      const linkHtml = safeLink
+        ? `<a class="news-link-btn" href="${safeLink}" target="_blank" rel="noopener noreferrer">🔗 فتح الرابط</a>`
+        : '';
+
+      return `
+        <div class="news-card">
+          <h3 style="color:#facc15; margin-bottom:8px; font-size:1.2rem;">${escapeHtml(n.title)}</h3>
+          <p style="line-height:1.8; font-size:0.98rem; color:#e2e8f0;">${escapeHtml(n.summary)}</p>
+          ${mediaHtml}
+          ${linkHtml}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function stopSiteCalmMusic() {
+    if (calmLoopTimer) {
+      clearInterval(calmLoopTimer);
+      calmLoopTimer = null;
+    }
+    if (calmAudioPlayer) {
+      calmAudioPlayer.pause();
+      calmAudioPlayer = null;
+    }
+  }
+
+  function triggerCalmNote(style, volRatio) {
+    if (!siteMusicConfig.enabled || !audioEnabled) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!window.__siteCalmCtx) window.__siteCalmCtx = new AudioCtx();
+    const ctx = window.__siteCalmCtx;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+
+    const scales = {
+      sakura_piano: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33],
+      rain_lofi: [220.00, 261.63, 293.66, 329.63, 392.00, 440.00],
+      kyoto_koto: [293.66, 329.63, 392.00, 440.00, 587.33, 659.25]
+    };
+    const notes = scales[style] || scales.sakura_piano;
+    const freq = notes[Math.floor(Math.random() * notes.length)];
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = style === 'kyoto_koto' ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    const safeGain = Math.max(0.004, Math.min(0.13, volRatio * 0.13));
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(safeGain, now + 0.09);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 1.55);
+  }
+
+  function startSiteCalmMusic() {
+    stopSiteCalmMusic();
+    if (!siteMusicConfig.enabled || !audioEnabled) return;
+
+    const volRatio = Math.max(0, Math.min(1, (siteMusicConfig.volume ?? 35) / 100));
+
+    if (siteMusicConfig.style === 'custom_file' && siteMusicConfig.musicUrl) {
+      calmAudioPlayer = new Audio(siteMusicConfig.musicUrl);
+      calmAudioPlayer.loop = true;
+      calmAudioPlayer.volume = volRatio;
+      calmAudioPlayer.play().catch(() => {});
+      return;
+    }
+
+    triggerCalmNote(siteMusicConfig.style, volRatio);
+    const pace = siteMusicConfig.style === 'rain_lofi' ? 950 : 760;
+    calmLoopTimer = setInterval(() => {
+      triggerCalmNote(siteMusicConfig.style, volRatio);
+    }, pace);
+  }
+
+  function applyCalmMusicSettings(mediaObj) {
+    if (!mediaObj) return;
+    siteMusicConfig = {
+      enabled: mediaObj.audioEnabled !== false,
+      style: mediaObj.musicStyle || "sakura_piano",
+      musicUrl: mediaObj.musicUrl || "",
+      volume: Number(mediaObj.volume ?? 35)
+    };
+    if (siteMusicConfig.enabled && audioEnabled) {
+      startSiteCalmMusic();
+    } else {
+      stopSiteCalmMusic();
+    }
+  }
+
+  function playStartupChime() {
+    if (!audioEnabled || startupChimePlayed) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    try {
+      const ctx = new AudioCtx();
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      const now = ctx.currentTime;
+      const melody = [
+        { freq: 392.00, delay: 0.00, dur: 0.14 },
+        { freq: 523.25, delay: 0.12, dur: 0.14 },
+        { freq: 659.25, delay: 0.24, dur: 0.16 },
+        { freq: 783.99, delay: 0.38, dur: 0.32 }
+      ];
+
+      melody.forEach(note => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(note.freq, now + note.delay);
+        gain.gain.setValueAtTime(0.001, now + note.delay);
+        gain.gain.linearRampToValueAtTime(0.18, now + note.delay + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + note.delay + note.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + note.delay);
+        osc.stop(now + note.delay + note.dur + 0.02);
+      });
+
+      if (ctx.state === 'running') {
+        startupChimePlayed = true;
+      }
+    } catch (_) {}
+  }
+
+  function applyStoreData(data) {
+    if (!data) return;
+
+    if (Array.isArray(data.store) && data.store.length) {
+      storeProducts.length = 0;
+      storeProducts.push(...data.store);
+    }
+    if (Array.isArray(data.trade) && data.trade.length) {
+      tradeProducts.length = 0;
+      tradeProducts.push(...data.trade);
+    }
+    renderProducts();
+
+    if (Array.isArray(data.news) && data.news.length) {
+      applyNewsListData(data.news);
+    }
+    if (data.siteInfo && typeof data.siteInfo === 'object') {
+      applySiteInfoData(data.siteInfo);
+    }
+
+    if (data.media) {
+      if (data.media.iconUrl) {
+        const logoImg = document.getElementById('headerLogoImg');
+        if (logoImg) logoImg.src = data.media.iconUrl;
+      }
+      if (data.media.videoUrl) {
+        const vid = document.getElementById('siteBanner');
+        if (vid) {
+          vid.src = data.media.videoUrl;
+          vid.load();
+          vid.play().catch(() => {});
+        }
+      }
+      if (typeof data.media.audioEnabled === 'boolean') {
+        audioEnabled = data.media.audioEnabled;
+        const soundBtn = document.getElementById('toggleSound');
+        if (soundBtn) soundBtn.innerText = audioEnabled ? '🎵 النغمة والصوت' : '🔇 مكتوم';
+        const vid = document.getElementById('siteBanner');
+        if (vid) vid.muted = !audioEnabled;
+        updateVideoControlLabels();
+      }
+      if (typeof data.media.volume === 'number') {
+        const vid = document.getElementById('siteBanner');
+        if (vid) vid.volume = Math.max(0, Math.min(1, data.media.volume / 100));
+      }
+      applyCalmMusicSettings(data.media);
+    }
+
+    const tabsBar = document.getElementById('tabsBar');
+    const mainCont = document.getElementById('mainContainer');
+
+    document.querySelectorAll('.dynamic-admin-tab-btn, .dynamic-admin-panel').forEach(el => el.remove());
+
+    if (Array.isArray(data.characters) && data.characters.length) {
+      const charBtn = document.createElement('button');
+      charBtn.className = 'tab-btn dynamic-admin-tab-btn';
+      charBtn.innerText = '🦸 الشخصيات';
+      charBtn.onclick = () => switchTab('tab-characters-dyn', 'luffy', charBtn);
+      tabsBar.appendChild(charBtn);
+
+      const charPanel = document.createElement('div');
+      charPanel.id = 'tab-characters-dyn';
+      charPanel.className = 'tab-content dynamic-admin-panel';
+      charPanel.innerHTML = `
+        <h2 class="section-title">🦸 شخصيات الأنمي</h2>
+        <div class="grid">
+          ${data.characters.map(c => `
+            <div class="card" data-isfigure="true" data-voice="default" data-jp="${escapeHtml(c.jp || '')}">
+              <div class="figure-stage">
+                <img class="kinetic-figure" src="${escapeHtml(c.img)}" alt="${escapeHtml(c.name)}" loading="lazy" />
+              </div>
+              <div class="sound-tag">${escapeHtml(c.anime || 'أنمي')}</div>
+              <h3>${escapeHtml(c.name)}</h3>
+              <div class="voice-quote-box">
+                <span class="jp-sub">${escapeHtml(c.jp || '')}</span>
+                <span>${escapeHtml(c.bio || '')}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      mainCont.appendChild(charPanel);
+      charPanel.querySelectorAll('.card').forEach(enableCardDragging);
+    }
+
+    if (Array.isArray(data.customTabs) && data.customTabs.length) {
+      data.customTabs.forEach((t, idx) => {
+        const tabId = 'custom-tab-' + (t.id || idx);
+
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn dynamic-admin-tab-btn';
+        btn.innerText = t.title;
+        btn.onclick = () => switchTab(tabId, t.theme || 'fire', btn);
+        tabsBar.appendChild(btn);
+
+        const panel = document.createElement('div');
+        panel.id = tabId;
+        panel.className = 'tab-content dynamic-admin-panel';
+        panel.innerHTML = `
+          <h2 class="section-title">${escapeHtml(t.title)}</h2>
+          <div class="form-box" style="max-width:800px;">
+            <p style="line-height:1.8; font-size:1.05rem;">${escapeHtml(t.content)}</p>
+          </div>
+        `;
+        mainCont.appendChild(panel);
+      });
+    }
+  }
+
+  async function hydrateStoreFromServer() {
+    const localSnapshot = {
+      store: readLocalFallback('saba_store_products'),
+      trade: readLocalFallback('saba_trade_products'),
+      news: readLocalFallback('saba_news_items'),
+      siteInfo: readLocalFallback('saba_site_info'),
+      characters: readLocalFallback('saba_characters_list'),
+      customTabs: readLocalFallback('saba_custom_tabs'),
+      media: readLocalFallback('saba_media_settings')
+    };
+    applyStoreData(localSnapshot);
+
+    try {
+      const res = await fetch(API_URL, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      applyStoreData(data);
+    } catch (err) {
+      console.warn('يعمل الموقع بالبيانات المحلية/الافتراضية لعدم توفر السيرفر:', err);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    playStartupChime();
+
+    const vid = document.getElementById('siteBanner');
+    if (vid) {
+      vid.muted = false;
+      vid.volume = 0.8;
+      vid.play().catch(() => {
+        vid.muted = true;
+        vid.play().catch(() => {});
+      });
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+    loadSavedUserAccount();
+    updateVideoControlLabels();
+    hydrateStoreFromServer();
+  });
+
+  document.addEventListener('click', function unlockAudioOnFirstTap() {
+    playStartupChime();
+    if (siteMusicConfig.enabled && audioEnabled && !calmLoopTimer && !calmAudioPlayer) {
+      startSiteCalmMusic();
+    }
+    const vid = document.getElementById('siteBanner');
+    if (vid && vid.muted && audioEnabled) {
+      vid.muted = false;
+      vid.play().catch(() => {});
+      updateVideoControlLabels();
+    }
+    document.removeEventListener('click', unlockAudioOnFirstTap);
+  });
+
+  function toggleBannerVideoAudio() {
+    const vid = document.getElementById('siteBanner');
+    if (!vid) return;
+    vid.muted = !vid.muted;
+    if (!vid.muted) vid.play().catch(() => {});
+    updateVideoControlLabels();
+  }
+
+  function toggleBannerVideoPlay() {
+    const vid = document.getElementById('siteBanner');
+    if (!vid) return;
+    if (vid.paused) vid.play().catch(() => {});
+    else vid.pause();
+    updateVideoControlLabels();
+  }
+
+  function updateVideoControlLabels() {
+    const vid = document.getElementById('siteBanner');
+    const audioBtn = document.getElementById('videoAudioToggleBtn');
+    const playBtn = document.getElementById('videoPlayPauseBtn');
+    if (vid && audioBtn) {
+      audioBtn.innerText = vid.muted ? "🔇 صوت الفيديو مكتوم (اضغط للتشغيل)" : "🔊 صوت الفيديو شغال (اضغط للكتم)";
+    }
+    if (vid && playBtn) {
+      playBtn.innerText = vid.paused ? "▶️ تشغيل الفيديو" : "⏸️ إيقاف مؤقت للفيديو";
+    }
+  }
+
+  function toggleSettingsMenu() {
+    document.getElementById('settingsDropdown').classList.toggle('show');
+  }
+
+  function closeSettingsDropdown() {
+    document.getElementById('settingsDropdown').classList.remove('show');
+  }
+
+  document.addEventListener('click', function(e) {
+    const wrapper = document.getElementById('settingsWrapper');
+    if (wrapper && !wrapper.contains(e.target)) {
+      closeSettingsDropdown();
+    }
+  });
+
+  function openCreateAccountModal(keepOrderContext = false) {
+    if (!keepOrderContext) {
+      pendingOrderAfterAccount = false;
+    }
+    closeSettingsDropdown();
+    const saved = getSavedAccount();
+    document.getElementById('accountModalTitle').innerText = saved
+      ? '✏️ تحديث بيانات حسابك في SABA-NIME'
+      : '👤 إنشاء حساب في SABA-NIME';
+    document.getElementById('saveAccountSubmitBtn').innerText = pendingOrderAfterAccount
+      ? 'حفظ الحساب والمتابعة للطلب 🚀'
+      : 'حفظ الحساب وإظهار الصورة 🚀';
+
+    if (saved) {
+      document.getElementById('newAccountName').value = saved.name || '';
+      document.getElementById('newAccountPhone').value = saved.phone || '';
+      if (saved.avatar) {
+        document.getElementById('previewUserImg').src = saved.avatar;
+        tempAvatarDataUrl = saved.avatar;
+      }
+    } else {
+      document.getElementById('newAccountName').value = '';
+      document.getElementById('newAccountPhone').value = '';
+      tempAvatarDataUrl = '';
+      document.getElementById('previewUserImg').src = 'https://placehold.co/100x100/1e293b/facc15?text=Avatar';
+    }
+    document.getElementById('createAccountModal').style.display = 'flex';
+  }
+
+  function closeCreateAccountModal() {
+    document.getElementById('createAccountModal').style.display = 'none';
+    pendingOrderAfterAccount = false;
+  }
+
+  function previewSelectedPhoto(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      tempAvatarDataUrl = e.target.result;
+      document.getElementById('previewUserImg').src = tempAvatarDataUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveUserAccount() {
+    const name = document.getElementById('newAccountName').value.trim();
+    const phone = document.getElementById('newAccountPhone').value.trim();
+    if (!name) {
+      alert('يرجى كتابة اسمك أولاً!');
+      return;
+    }
+    const avatar = tempAvatarDataUrl || ('https://placehold.co/100x100/1e293b/facc15?text=' + encodeURIComponent(name.charAt(0)));
+    localStorage.setItem(USER_ACCOUNT_KEY, JSON.stringify({ name, phone, avatar }));
+    loadSavedUserAccount();
+
+    const shouldContinueOrder = pendingOrderAfterAccount && currentProduct;
+    document.getElementById('createAccountModal').style.display = 'none';
+    pendingOrderAfterAccount = false;
+
+    if (shouldContinueOrder) {
+      showBuyModalDirectly();
+    }
+  }
+
+  function loadSavedUserAccount() {
+    const saved = getSavedAccount();
+    const chip = document.getElementById('userProfileChip');
+    const menuBtn = document.getElementById('menuAccountActionBtn');
+    if (saved && saved.name) {
+      document.getElementById('headerUserAvatar').src = saved.avatar;
+      document.getElementById('headerUserName').innerText = saved.name;
+      chip.classList.add('active');
+      if (menuBtn) menuBtn.innerText = '👤 حسابي (' + saved.name + ')';
+    } else {
+      chip.classList.remove('active');
+      if (menuBtn) menuBtn.innerText = '👤 إنشاء حساب';
+    }
+  }
+
+  function openAboutModal() {
+    closeSettingsDropdown();
+    document.getElementById('aboutModal').style.display = 'flex';
+  }
+
+  function closeAboutModal() {
+    document.getElementById('aboutModal').style.display = 'none';
+  }
+
+  function openContactModal() {
+    closeSettingsDropdown();
+    document.getElementById('contactModal').style.display = 'flex';
+  }
+
+  function closeContactModal() {
+    document.getElementById('contactModal').style.display = 'none';
+  }
+
+  function speakFigureJapanese(jpText, voiceType, cardEl) {
+    if (!audioEnabled) return;
+
+    if (cardEl) {
+      cardEl.classList.add('speaking');
+      setTimeout(() => cardEl.classList.remove('speaking'), 1800);
+    }
+
+    playFigureTone(voiceType);
+
+    if ('speechSynthesis' in window && jpText) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(jpText);
+      utter.lang = 'ja-JP';
+
+      const voices = window.speechSynthesis.getVoices();
+      const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('ja'));
+      if (jpVoice) {
+        utter.voice = jpVoice;
+      }
+
+      if (voiceType === 'naruto' || voiceType === 'luffy') {
+        utter.pitch = 1.32;
+        utter.rate = 1.15;
+      } else if (voiceType === 'zoro' || voiceType === 'deathnote') {
+        utter.pitch = 0.82;
+        utter.rate = 0.95;
+      } else {
+        utter.pitch = 1.08;
+        utter.rate = 1.05;
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  function playFigureTone(type = "default") {
+    if (!audioEnabled) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+
+    const patterns = {
+      naruto: [440, 554.37, 659.25, 880],
+      luffy: [261.63, 329.63, 392, 523.25],
+      zoro: [196, 246.94, 293.66, 392],
+      tanjiro: [392, 493.88, 587.33],
+      deathnote: [146.83, 130.81, 110],
+      default: [440, 587]
+    };
+
+    const notes = patterns[type] || patterns.default;
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = (type === "zoro" || type === "deathnote") ? "sawtooth" : "triangle";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+      gain.gain.setValueAtTime(0.12, now + idx * 0.07);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.07);
+      osc.stop(now + idx * 0.07 + 0.19);
+    });
+  }
+
+  document.getElementById('toggleSound').addEventListener('click', function() {
+    audioEnabled = !audioEnabled;
+    this.innerText = audioEnabled ? "🎵 النغمة والصوت" : "🔇 مكتوم";
+    if (!audioEnabled) {
+      stopSiteCalmMusic();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } else if (siteMusicConfig.enabled) {
+      startSiteCalmMusic();
+    }
+    const bannerVid = document.getElementById('siteBanner');
+    if (bannerVid) {
+      bannerVid.muted = !audioEnabled;
+      if (audioEnabled) bannerVid.play().catch(() => {});
+      updateVideoControlLabels();
+    }
+  });
+
+  function switchTab(tabId, theme, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+
+    document.body.classList.remove('tanjiro-theme', 'luffy-theme');
+    if (theme === 'tanjiro') {
+      document.body.classList.add('tanjiro-theme');
+      document.documentElement.style.setProperty('--accent', '#10b981');
+      document.documentElement.style.setProperty('--accent-glow', 'rgba(16, 185, 129, 0.5)');
+    } else if (theme === 'luffy') {
+      document.body.classList.add('luffy-theme');
+      document.documentElement.style.setProperty('--bg-color', '#051629');
+      document.documentElement.style.setProperty('--accent', '#0ea5e9');
+      document.documentElement.style.setProperty('--accent-glow', 'rgba(14, 165, 233, 0.55)');
+    } else {
+      document.documentElement.style.setProperty('--bg-color', '#140808');
+      document.documentElement.style.setProperty('--accent', '#ff3b30');
+      document.documentElement.style.setProperty('--accent-glow', 'rgba(255, 59, 48, 0.5)');
+    }
+  }
+
+  const quotes = [
+    "أهلاً بك يا بطل! 🔥 جاهز تصير ملك القراصنة؟",
+    "لا تستسلم مثل ناروتو، كمل طلبك! 🍥",
+    "تنفس الماء.. الهيئة العاشرة! اقتنِ مجسمك المفضل الآن ⚔️"
+  ];
+  let qIdx = 0;
+  setInterval(() => {
+    qIdx = (qIdx + 1) % quotes.length;
+    document.getElementById('motivationText').innerText = quotes[qIdx];
+  }, 5000);
+
+  function triggerFigureTapVoice(e, cardEl) {
+    const isFigure = cardEl.dataset.isfigure === 'true';
+    if (!isFigure) return;
+
+    const ring = document.createElement('div');
+    ring.className = 'flash-ring';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+    document.body.appendChild(ring);
+    setTimeout(() => ring.remove(), 600);
+
+    const soundUrl = cardEl.dataset.sound || '';
+    const voiceType = cardEl.dataset.voice || 'default';
+    const jpSpeech = cardEl.dataset.jp || '';
+
+    if (soundUrl && audioEnabled) {
+      const audio = new Audio(soundUrl);
+      audio.play().catch(() => speakFigureJapanese(jpSpeech, voiceType, cardEl));
+    } else {
+      speakFigureJapanese(jpSpeech, voiceType, cardEl);
+    }
+  }
+
+  function enableCardDragging(card) {
+    let isDragging = false;
+    let moved = false;
+    let startX = 0, startY = 0;
+    let currentX = Number(card.dataset.dx || 0);
+    let currentY = Number(card.dataset.dy || 0);
+
+    card.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+    card.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      isDragging = true;
+      moved = false;
+      startX = e.clientX - currentX;
+      startY = e.clientY - currentY;
+      card.classList.add('dragging');
+      card.setPointerCapture(e.pointerId);
+    });
+
+    card.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const nx = e.clientX - startX;
+      const ny = e.clientY - startY;
+      if (Math.hypot(nx - currentX, ny - currentY) > 4) moved = true;
+      currentX = nx;
+      currentY = ny;
+      card.dataset.dx = currentX;
+      card.dataset.dy = currentY;
+      const tilt = Math.max(-12, Math.min(12, currentX * 0.05));
+      card.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotate(${tilt}deg)`;
+    });
+
+    card.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      card.classList.remove('dragging');
+      if (!moved) {
+        triggerFigureTapVoice(e, card);
+      }
+    });
+  }
+
+  function resetDraggablePositions() {
+    document.querySelectorAll('.card').forEach(card => {
+      card.dataset.dx = 0;
+      card.dataset.dy = 0;
+      card.style.transform = 'translate3d(0px, 0px, 0) rotate(0deg)';
+    });
+  }
+
+  function renderProducts(filter = 'الكل') {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = '';
+
+    storeProducts.forEach(p => {
+      if (filter === 'الكل' || p.category === filter) {
+        grid.innerHTML += createCardHTML(p, false);
+      }
+    });
+
+    const tradeGrid = document.getElementById('tradeGrid');
+    tradeGrid.innerHTML = '';
+    tradeProducts.forEach(t => {
+      tradeGrid.innerHTML += createCardHTML(t, true);
+    });
+
+    document.querySelectorAll('.card').forEach(enableCardDragging);
+  }
+
+  function createCardHTML(item, isTrade = false) {
+    const isFigure = item.category === 'مجسمات' || isTrade;
+    const badgeText = isFigure
+      ? '🇯🇵 صوت ياباني للمجسم • ✋ اسحب'
+      : '✋ اسحب للتحريك';
+    const quoteBlock = isFigure
+      ? `<div class="voice-quote-box"><span class="jp-sub">${escapeHtml(item.jpSpeech || '')}</span><span>${escapeHtml(item.arMeaning || '')}</span></div>`
+      : '';
+
+    return `
+      <div class="card"
+           data-isfigure="${isFigure}"
+           data-sound="${escapeHtml(item.sound || '')}"
+           data-voice="${escapeHtml(item.voiceType || 'default')}"
+           data-jp="${escapeHtml(item.jpSpeech || '')}">
+        <div class="figure-stage">
+          <img class="kinetic-figure" src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+        </div>
+        <div class="sound-tag">${badgeText}</div>
+        <h3>${escapeHtml(item.name)}</h3>
+        ${quoteBlock}
+        <div class="price">${Number(item.price)} ر.س</div>
+        <button class="btn" type="button" onclick="event.stopPropagation(); openBuyModal(${Number(item.id)}, ${isTrade})">
+          ${isTrade ? 'شراء المستعمل' : 'اطلب الآن 🔥'}
+        </button>
+      </div>
+    `;
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  function showBuyModalDirectly() {
+    if (!currentProduct) return;
+    const savedProfile = getSavedAccount();
+    const verifiedBanner = document.getElementById('accountVerifiedBanner');
+    const guestHint = document.getElementById('guestAccountHint');
+    const buyerNameGroup = document.getElementById('buyerNameGroup');
+    const buyerNameInput = document.getElementById('buyerName');
+    const buyerPhoneInput = document.getElementById('buyerPhone');
+
+    if (savedProfile && savedProfile.name) {
+      verifiedBanner.classList.add('active');
+      document.getElementById('verifiedAccountLabel').innerText = savedProfile.name;
+      guestHint.style.display = 'none';
+      buyerNameGroup.style.display = 'none';
+      buyerNameInput.value = savedProfile.name;
+      if (savedProfile.phone && !buyerPhoneInput.value) {
+        buyerPhoneInput.value = savedProfile.phone;
+      }
+    } else {
+      verifiedBanner.classList.remove('active');
+      guestHint.style.display = 'block';
+      buyerNameGroup.style.display = 'block';
+      buyerNameInput.value = '';
+    }
+
+    document.getElementById('selectedItemText').innerText = `الطلب: ${currentProduct.name} - ${currentProduct.price} ر.س`;
+    document.getElementById('buyModal').style.display = 'flex';
+  }
+
+  function openBuyModal(id, isTrade) {
+    const list = isTrade ? tradeProducts : storeProducts;
+    currentProduct = list.find(x => x.id === id);
+    if (!currentProduct) return;
+
+    const savedProfile = getSavedAccount();
+    if (!savedProfile) {
+      pendingOrderAfterAccount = true;
+      openCreateAccountModal(true);
+      return;
+    }
+
+    showBuyModalDirectly();
+  }
+
+  function closeBuyModal() {
+    document.getElementById('buyModal').style.display = 'none';
+  }
+
+  function getWhatsappTarget() {
+    const digitsOnly = String(activeTransferNumber || '').replace(/\D/g, '');
+    if (!digitsOnly) return '967777821666';
+    return digitsOnly.startsWith('967') ? digitsOnly : ('967' + digitsOnly);
+  }
+
+  function confirmOrder() {
+    const savedProfile = getSavedAccount();
+    const name = ((savedProfile && savedProfile.name) || document.getElementById('buyerName').value || '').trim();
+    const phone = document.getElementById('buyerPhone').value.trim();
+    const pass = document.getElementById('buyerPass').value.trim();
+    const payment = document.getElementById('paymentMethod').value;
+
+    if (!name) {
+      pendingOrderAfterAccount = true;
+      openCreateAccountModal(true);
+      return;
+    }
+
+    if (!phone || !pass) {
+      alert('يرجى إدخال رقم الجوال وكلمة المرور لإتمام الطلب!');
+      return;
+    }
+
+    if (phone !== (savedProfile.phone || phone)) {
+      localStorage.setItem(USER_ACCOUNT_KEY, JSON.stringify({
+        ...savedProfile,
+        name,
+        phone
+      }));
+    }
+
+    const msg = `🔥 طلب جديد في SABA-NIME!
+الاسم: ${name}
+الجوال: ${phone}
+الطلب: ${currentProduct.name} - ${currentProduct.price} ر.س
+طريقة الدفع: ${payment}
+الإضافة: ${activeAdditionNote}
+يجب عليك اعطائه الطلب بعد التأكد من التحويل على رقمك ${activeTransferNumber}`;
+
+    closeBuyModal();
+    window.open(`https://wa.me/${getWhatsappTarget()}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function submitCustomOrder() {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const desc = document.getElementById('custDesc').value.trim();
+    if (!name || !phone || !desc) {
+      alert('يرجى تعبئة الاسم والجوال ووصف المجسم!');
+      return;
+    }
+    const msg = `🎨 طلب مجسم خاص في SABA-NIME!
+الاسم: ${name}
+الجوال: ${phone}
+التفاصيل: ${desc}
+الإضافة: ${activeAdditionNote}
+(سيتم إرسال الصورة المرجعية في المحادثة)`;
+    window.open(`https://wa.me/${getWhatsappTarget()}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let mouse = { x: -100, y: -100 };
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('touchmove', e => {
+    if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+  });
+
+  for (let i = 0; i < 75; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 3 + 1,
+      vx: (Math.random() - 0.5) * 1.2,
+      vy: -Math.random() * 1.5 - 0.3,
+      color: Math.random() > 0.65 ? '#38bdf8' : (Math.random() > 0.35 ? '#ff5722' : '#facc15')
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      const dx = p.x - mouse.x;
+      const dy = p.y - mouse.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 115) {
+        p.x += dx / 15;
+        p.y += dy / 15;
+      }
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y < 0) { p.y = canvas.height; p.x = Math.random() * canvas.width; }
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = p.color;
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  renderProducts();
+</script>
+</body>
+</html>
